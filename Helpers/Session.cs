@@ -3,12 +3,11 @@ using STIERegistrar.Models;
 
 namespace STIERegistrar.Helpers
 {
-    /// <summary>Remembers who is logged in. Static, so every form can read it.</summary>
+
     public static class Session
     {
         public static User CurrentUser { get; private set; }
 
-        /// <summary>The Students record of the logged-in student (null for staff).</summary>
         public static Student CurrentStudent { get; set; }
 
         public static bool IsLoggedIn { get { return CurrentUser != null; } }

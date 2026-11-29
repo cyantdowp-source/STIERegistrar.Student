@@ -2,7 +2,7 @@ using System.Drawing;
 
 namespace STIERegistrar.Helpers
 {
-    /// <summary>Shared colors from the design and small UI helpers.</summary>
+
     public static class UiHelper
     {
         public static readonly Color Navy = ColorTranslator.FromHtml("#0F3478");
@@ -32,7 +32,6 @@ namespace STIERegistrar.Helpers
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
-        /// <summary>Makes a flat blue or yellow button like the design.</summary>
         public static void StyleButton(Button b, bool primary = true)
         {
             b.FlatStyle = FlatStyle.Flat;
@@ -43,7 +42,6 @@ namespace STIERegistrar.Helpers
             b.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
         }
 
-        /// <summary>Basic look for every DataGridView.</summary>
         public static void StyleGrid(DataGridView g)
         {
             g.ReadOnly = true;

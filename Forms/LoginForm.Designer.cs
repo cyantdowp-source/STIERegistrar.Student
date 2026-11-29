@@ -14,319 +14,354 @@ namespace STIERegistrar.Forms
 
         private void InitializeComponent()
         {
-            this.pnlLeft = new System.Windows.Forms.Panel();
-            this.lblBrand = new System.Windows.Forms.Label();
-            this.lblCampus = new System.Windows.Forms.Label();
-            this.pnlAccent = new System.Windows.Forms.Panel();
-            this.lblTagline = new System.Windows.Forms.Label();
-            this.lblBrandYellow = new System.Windows.Forms.Label();
-            this.lblBrandText = new System.Windows.Forms.Label();
-            this.pnlPath = new System.Windows.Forms.Panel();
-            this.lblPathTitle = new System.Windows.Forms.Label();
-            this.lblPathSteps = new System.Windows.Forms.Label();
-            this.lblPathNote = new System.Windows.Forms.Label();
-            this.lblFooter = new System.Windows.Forms.Label();
-            this.pnlRight = new System.Windows.Forms.Panel();
-            this.lblWelcome = new System.Windows.Forms.Label();
-            this.lblSignIn = new System.Windows.Forms.Label();
-            this.lblChoose = new System.Windows.Forms.Label();
-            this.lblUserLabel = new System.Windows.Forms.Label();
-            this.txtUsername = new System.Windows.Forms.TextBox();
-            this.lblPassLabel = new System.Windows.Forms.Label();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.lnkShowPassword = new System.Windows.Forms.LinkLabel();
-            this.btnSignIn = new System.Windows.Forms.Button();
-            this.lblError = new System.Windows.Forms.Label();
-            this.lblAccess = new System.Windows.Forms.Label();
-            this.lblProtected = new System.Windows.Forms.Label();
-            this.lblProtectedText = new System.Windows.Forms.Label();
-            this.pnlLeft.SuspendLayout();
-            this.pnlPath.SuspendLayout();
-            this.pnlRight.SuspendLayout();
-            this.SuspendLayout();
-            //
+            pnlLeft = new Panel();
+            lblFooter = new Label();
+            pnlPath = new Panel();
+            lblPathNote = new Label();
+            lblPathSteps = new Label();
+            lblPathTitle = new Label();
+            lblBrandText = new Label();
+            lblBrandYellow = new Label();
+            lblTagline = new Label();
+            pnlAccent = new Panel();
+            lblCampus = new Label();
+            lblBrand = new Label();
+            pnlRight = new Panel();
+            lblProtectedText = new Label();
+            lblProtected = new Label();
+            lblAccess = new Label();
+            lblError = new Label();
+            btnSignIn = new Button();
+            lnkShowPassword = new LinkLabel();
+            txtPassword = new TextBox();
+            lblPassLabel = new Label();
+            txtUsername = new TextBox();
+            lblUserLabel = new Label();
+            lblChoose = new Label();
+            lblSignIn = new Label();
+            lblWelcome = new Label();
+            pnlLeft.SuspendLayout();
+            pnlPath.SuspendLayout();
+            pnlRight.SuspendLayout();
+            SuspendLayout();
+            // 
             // pnlLeft
-            //
-            this.pnlLeft.BackColor = System.Drawing.Color.FromArgb(15, 52, 120);
-            this.pnlLeft.Controls.Add(this.lblFooter);
-            this.pnlLeft.Controls.Add(this.pnlPath);
-            this.pnlLeft.Controls.Add(this.lblBrandText);
-            this.pnlLeft.Controls.Add(this.lblBrandYellow);
-            this.pnlLeft.Controls.Add(this.lblTagline);
-            this.pnlLeft.Controls.Add(this.pnlAccent);
-            this.pnlLeft.Controls.Add(this.lblCampus);
-            this.pnlLeft.Controls.Add(this.lblBrand);
-            this.pnlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlLeft.Name = "pnlLeft";
-            this.pnlLeft.Size = new System.Drawing.Size(480, 720);
-            this.pnlLeft.TabIndex = 0;
-            //
-            // lblBrand
-            //
-            this.lblBrand.AutoSize = true;
-            this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblBrand.ForeColor = System.Drawing.Color.White;
-            this.lblBrand.Location = new System.Drawing.Point(48, 40);
-            this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Text = "STI E-Registrar";
-            //
-            // lblCampus
-            //
-            this.lblCampus.AutoSize = true;
-            this.lblCampus.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblCampus.ForeColor = System.Drawing.Color.White;
-            this.lblCampus.Location = new System.Drawing.Point(50, 90);
-            this.lblCampus.Name = "lblCampus";
-            this.lblCampus.Text = "CAMPUS SERVICES / DOCUMENT REQUESTS";
-            //
-            // pnlAccent
-            //
-            this.pnlAccent.BackColor = System.Drawing.Color.FromArgb(255, 213, 74);
-            this.pnlAccent.Location = new System.Drawing.Point(50, 150);
-            this.pnlAccent.Name = "pnlAccent";
-            this.pnlAccent.Size = new System.Drawing.Size(50, 4);
-            //
-            // lblTagline
-            //
-            this.lblTagline.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold);
-            this.lblTagline.ForeColor = System.Drawing.Color.White;
-            this.lblTagline.Location = new System.Drawing.Point(44, 180);
-            this.lblTagline.Name = "lblTagline";
-            this.lblTagline.Size = new System.Drawing.Size(420, 170);
-            this.lblTagline.Text = "Your documents.\r\nLess waiting.\r\nMore possibility.";
-            //
-            // lblBrandYellow
-            //
-            this.lblBrandYellow.AutoSize = true;
-            this.lblBrandYellow.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblBrandYellow.ForeColor = System.Drawing.Color.FromArgb(255, 213, 74);
-            this.lblBrandYellow.Location = new System.Drawing.Point(50, 375);
-            this.lblBrandYellow.Name = "lblBrandYellow";
-            this.lblBrandYellow.Text = "STI E-Registrar";
-            //
-            // lblBrandText
-            //
-            this.lblBrandText.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.lblBrandText.ForeColor = System.Drawing.Color.White;
-            this.lblBrandText.Location = new System.Drawing.Point(50, 405);
-            this.lblBrandText.Name = "lblBrandText";
-            this.lblBrandText.Size = new System.Drawing.Size(340, 50);
-            this.lblBrandText.Text = "Request official records, pay securely, and follow every step — all in one place.";
-            //
-            // pnlPath
-            //
-            this.pnlPath.BackColor = System.Drawing.Color.FromArgb(34, 73, 140);
-            this.pnlPath.Controls.Add(this.lblPathNote);
-            this.pnlPath.Controls.Add(this.lblPathSteps);
-            this.pnlPath.Controls.Add(this.lblPathTitle);
-            this.pnlPath.Location = new System.Drawing.Point(50, 520);
-            this.pnlPath.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            this.pnlPath.Name = "pnlPath";
-            this.pnlPath.Size = new System.Drawing.Size(390, 135);
-            //
-            // lblPathTitle
-            //
-            this.lblPathTitle.AutoSize = true;
-            this.lblPathTitle.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Bold);
-            this.lblPathTitle.ForeColor = System.Drawing.Color.FromArgb(255, 213, 74);
-            this.lblPathTitle.Location = new System.Drawing.Point(18, 18);
-            this.lblPathTitle.Name = "lblPathTitle";
-            this.lblPathTitle.Text = "A CLEAR PATH, FROM START TO FINISH";
-            //
-            // lblPathSteps
-            //
-            this.lblPathSteps.AutoSize = true;
-            this.lblPathSteps.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblPathSteps.ForeColor = System.Drawing.Color.White;
-            this.lblPathSteps.Location = new System.Drawing.Point(18, 45);
-            this.lblPathSteps.Name = "lblPathSteps";
-            this.lblPathSteps.Text = "Request  →  Payment  →  Processing";
-            //
-            // lblPathNote
-            //
-            this.lblPathNote.AutoSize = true;
-            this.lblPathNote.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblPathNote.ForeColor = System.Drawing.Color.White;
-            this.lblPathNote.Location = new System.Drawing.Point(18, 85);
-            this.lblPathNote.Name = "lblPathNote";
-            this.lblPathNote.Text = "Get notified when your documents are ready.";
-            //
+            // 
+            pnlLeft.BackColor = Color.FromArgb(15, 52, 120);
+            pnlLeft.Controls.Add(lblFooter);
+            pnlLeft.Controls.Add(pnlPath);
+            pnlLeft.Controls.Add(lblBrandText);
+            pnlLeft.Controls.Add(lblBrandYellow);
+            pnlLeft.Controls.Add(lblTagline);
+            pnlLeft.Controls.Add(pnlAccent);
+            pnlLeft.Controls.Add(lblCampus);
+            pnlLeft.Controls.Add(lblBrand);
+            pnlLeft.Dock = DockStyle.Left;
+            pnlLeft.Location = new Point(0, 0);
+            pnlLeft.Name = "pnlLeft";
+            pnlLeft.Size = new Size(480, 724);
+            pnlLeft.TabIndex = 0;
+            // 
             // lblFooter
-            //
-            this.lblFooter.AutoSize = true;
-            this.lblFooter.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblFooter.ForeColor = System.Drawing.Color.White;
-            this.lblFooter.Location = new System.Drawing.Point(50, 680);
-            this.lblFooter.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            this.lblFooter.Name = "lblFooter";
-            this.lblFooter.Text = "Official records. Connected campus.";
-            //
+            // 
+            lblFooter.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblFooter.AutoSize = true;
+            lblFooter.Font = new Font("Segoe UI", 8.5F);
+            lblFooter.ForeColor = Color.White;
+            lblFooter.Location = new Point(50, 684);
+            lblFooter.Name = "lblFooter";
+            lblFooter.Size = new Size(199, 15);
+            lblFooter.TabIndex = 0;
+            lblFooter.Text = "Official records. Connected campus.";
+            // 
+            // pnlPath
+            // 
+            pnlPath.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            pnlPath.BackColor = Color.FromArgb(34, 73, 140);
+            pnlPath.Controls.Add(lblPathNote);
+            pnlPath.Controls.Add(lblPathSteps);
+            pnlPath.Controls.Add(lblPathTitle);
+            pnlPath.Location = new Point(50, 524);
+            pnlPath.Name = "pnlPath";
+            pnlPath.Size = new Size(390, 135);
+            pnlPath.TabIndex = 1;
+            // 
+            // lblPathNote
+            // 
+            lblPathNote.AutoSize = true;
+            lblPathNote.Font = new Font("Segoe UI", 9F);
+            lblPathNote.ForeColor = Color.White;
+            lblPathNote.Location = new Point(18, 85);
+            lblPathNote.Name = "lblPathNote";
+            lblPathNote.Size = new Size(245, 15);
+            lblPathNote.TabIndex = 0;
+            lblPathNote.Text = "Get notified when your documents are ready.";
+            // 
+            // lblPathSteps
+            // 
+            lblPathSteps.AutoSize = true;
+            lblPathSteps.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblPathSteps.ForeColor = Color.White;
+            lblPathSteps.Location = new Point(18, 45);
+            lblPathSteps.Name = "lblPathSteps";
+            lblPathSteps.Size = new Size(281, 21);
+            lblPathSteps.TabIndex = 1;
+            lblPathSteps.Text = "Request  →  Payment  →  Processing";
+            // 
+            // lblPathTitle
+            // 
+            lblPathTitle.AutoSize = true;
+            lblPathTitle.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
+            lblPathTitle.ForeColor = Color.FromArgb(255, 213, 74);
+            lblPathTitle.Location = new Point(18, 18);
+            lblPathTitle.Name = "lblPathTitle";
+            lblPathTitle.Size = new Size(196, 12);
+            lblPathTitle.TabIndex = 2;
+            lblPathTitle.Text = "A CLEAR PATH, FROM START TO FINISH";
+            // 
+            // lblBrandText
+            // 
+            lblBrandText.Font = new Font("Segoe UI", 10.5F);
+            lblBrandText.ForeColor = Color.White;
+            lblBrandText.Location = new Point(50, 405);
+            lblBrandText.Name = "lblBrandText";
+            lblBrandText.Size = new Size(340, 50);
+            lblBrandText.TabIndex = 2;
+            lblBrandText.Text = "Request official records, pay securely, and follow every step — all in one place.";
+            // 
+            // lblBrandYellow
+            // 
+            lblBrandYellow.AutoSize = true;
+            lblBrandYellow.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblBrandYellow.ForeColor = Color.FromArgb(255, 213, 74);
+            lblBrandYellow.Location = new Point(50, 375);
+            lblBrandYellow.Name = "lblBrandYellow";
+            lblBrandYellow.Size = new Size(113, 20);
+            lblBrandYellow.TabIndex = 3;
+            lblBrandYellow.Text = "STI E-Registrar";
+            // 
+            // lblTagline
+            // 
+            lblTagline.Font = new Font("Segoe UI", 28F, FontStyle.Bold);
+            lblTagline.ForeColor = Color.White;
+            lblTagline.Location = new Point(44, 180);
+            lblTagline.Name = "lblTagline";
+            lblTagline.Size = new Size(420, 170);
+            lblTagline.TabIndex = 4;
+            lblTagline.Text = "Your documents.\r\nLess waiting.\r\nMore possibility.";
+            // 
+            // pnlAccent
+            // 
+            pnlAccent.BackColor = Color.FromArgb(255, 213, 74);
+            pnlAccent.Location = new Point(50, 150);
+            pnlAccent.Name = "pnlAccent";
+            pnlAccent.Size = new Size(50, 4);
+            pnlAccent.TabIndex = 5;
+            // 
+            // lblCampus
+            // 
+            lblCampus.AutoSize = true;
+            lblCampus.Font = new Font("Segoe UI", 7.5F);
+            lblCampus.ForeColor = Color.White;
+            lblCampus.Location = new Point(50, 90);
+            lblCampus.Name = "lblCampus";
+            lblCampus.Size = new Size(201, 12);
+            lblCampus.TabIndex = 6;
+            lblCampus.Text = "CAMPUS SERVICES / DOCUMENT REQUESTS";
+            // 
+            // lblBrand
+            // 
+            lblBrand.AutoSize = true;
+            lblBrand.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblBrand.ForeColor = Color.White;
+            lblBrand.Location = new Point(48, 40);
+            lblBrand.Name = "lblBrand";
+            lblBrand.Size = new Size(206, 37);
+            lblBrand.TabIndex = 7;
+            lblBrand.Text = "STI E-Registrar";
+            // 
             // pnlRight
-            //
-            this.pnlRight.BackColor = System.Drawing.Color.White;
-            this.pnlRight.Controls.Add(this.lblProtectedText);
-            this.pnlRight.Controls.Add(this.lblProtected);
-            this.pnlRight.Controls.Add(this.lblAccess);
-            this.pnlRight.Controls.Add(this.lblError);
-            this.pnlRight.Controls.Add(this.btnSignIn);
-            this.pnlRight.Controls.Add(this.lnkShowPassword);
-            this.pnlRight.Controls.Add(this.txtPassword);
-            this.pnlRight.Controls.Add(this.lblPassLabel);
-            this.pnlRight.Controls.Add(this.txtUsername);
-            this.pnlRight.Controls.Add(this.lblUserLabel);
-            this.pnlRight.Controls.Add(this.lblChoose);
-            this.pnlRight.Controls.Add(this.lblSignIn);
-            this.pnlRight.Controls.Add(this.lblWelcome);
-            this.pnlRight.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlRight.Name = "pnlRight";
-            this.pnlRight.TabIndex = 1;
-            //
-            // lblWelcome
-            //
-            this.lblWelcome.AutoSize = true;
-            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(26, 92, 219);
-            this.lblWelcome.Location = new System.Drawing.Point(80, 110);
-            this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Text = "WELCOME BACK";
-            //
-            // lblSignIn
-            //
-            this.lblSignIn.AutoSize = true;
-            this.lblSignIn.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblSignIn.ForeColor = System.Drawing.Color.FromArgb(20, 40, 75);
-            this.lblSignIn.Location = new System.Drawing.Point(74, 130);
-            this.lblSignIn.Name = "lblSignIn";
-            this.lblSignIn.Text = "Sign in to your account";
-            //
-            // lblChoose
-            //
-            this.lblChoose.AutoSize = true;
-            this.lblChoose.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblChoose.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblChoose.Location = new System.Drawing.Point(80, 188);
-            this.lblChoose.Name = "lblChoose";
-            this.lblChoose.Text = "Use your student number or school email.";
-            //
-            // lblUserLabel
-            //
-            this.lblUserLabel.AutoSize = true;
-            this.lblUserLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblUserLabel.ForeColor = System.Drawing.Color.FromArgb(20, 40, 75);
-            this.lblUserLabel.Location = new System.Drawing.Point(80, 235);
-            this.lblUserLabel.Name = "lblUserLabel";
-            this.lblUserLabel.Text = "Email address or student number";
-            //
-            // txtUsername
-            //
-            this.txtUsername.BackColor = System.Drawing.Color.FromArgb(242, 245, 250);
-            this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtUsername.Location = new System.Drawing.Point(80, 260);
-            this.txtUsername.MaxLength = 100;
-            this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(440, 27);
-            this.txtUsername.TabIndex = 3;
-            //
-            // lblPassLabel
-            //
-            this.lblPassLabel.AutoSize = true;
-            this.lblPassLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblPassLabel.ForeColor = System.Drawing.Color.FromArgb(20, 40, 75);
-            this.lblPassLabel.Location = new System.Drawing.Point(80, 310);
-            this.lblPassLabel.Name = "lblPassLabel";
-            this.lblPassLabel.Text = "Password";
-            //
-            // txtPassword
-            //
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(242, 245, 250);
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtPassword.Location = new System.Drawing.Point(80, 335);
-            this.txtPassword.MaxLength = 100;
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(380, 27);
-            this.txtPassword.TabIndex = 4;
-            this.txtPassword.UseSystemPasswordChar = true;
-            this.txtPassword.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPassword_KeyDown);
-            //
-            // lnkShowPassword
-            //
-            this.lnkShowPassword.AutoSize = true;
-            this.lnkShowPassword.Location = new System.Drawing.Point(470, 411);
-            this.lnkShowPassword.Name = "lnkShowPassword";
-            this.lnkShowPassword.TabIndex = 5;
-            this.lnkShowPassword.TabStop = true;
-            this.lnkShowPassword.Text = "Show";
-            this.lnkShowPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkShowPassword_LinkClicked);
-            //
-            // btnSignIn
-            //
-            this.btnSignIn.Location = new System.Drawing.Point(80, 420);
-            this.btnSignIn.Name = "btnSignIn";
-            this.btnSignIn.Size = new System.Drawing.Size(440, 48);
-            this.btnSignIn.TabIndex = 7;
-            this.btnSignIn.Text = "Sign in";
-            this.btnSignIn.Click += new System.EventHandler(this.btnSignIn_Click);
-            //
-            // lblError
-            //
-            this.lblError.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblError.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblError.Location = new System.Drawing.Point(80, 478);
-            this.lblError.Name = "lblError";
-            this.lblError.Size = new System.Drawing.Size(440, 20);
-            this.lblError.Text = "";
-            //
-            // lblAccess
-            //
-            this.lblAccess.AutoSize = true;
-            this.lblAccess.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblAccess.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblAccess.Location = new System.Drawing.Point(80, 502);
-            this.lblAccess.Name = "lblAccess";
-            this.lblAccess.Text = "Student accounts only.";
-            //
-            // lblProtected
-            //
-            this.lblProtected.AutoSize = true;
-            this.lblProtected.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Bold);
-            this.lblProtected.ForeColor = System.Drawing.Color.FromArgb(26, 92, 219);
-            this.lblProtected.Location = new System.Drawing.Point(80, 555);
-            this.lblProtected.Name = "lblProtected";
-            this.lblProtected.Text = "PROTECTED BY DESIGN";
-            //
+            // 
+            pnlRight.BackColor = Color.White;
+            pnlRight.Controls.Add(lblProtectedText);
+            pnlRight.Controls.Add(lblProtected);
+            pnlRight.Controls.Add(lblAccess);
+            pnlRight.Controls.Add(lblError);
+            pnlRight.Controls.Add(btnSignIn);
+            pnlRight.Controls.Add(lnkShowPassword);
+            pnlRight.Controls.Add(txtPassword);
+            pnlRight.Controls.Add(lblPassLabel);
+            pnlRight.Controls.Add(txtUsername);
+            pnlRight.Controls.Add(lblUserLabel);
+            pnlRight.Controls.Add(lblChoose);
+            pnlRight.Controls.Add(lblSignIn);
+            pnlRight.Controls.Add(lblWelcome);
+            pnlRight.Dock = DockStyle.Fill;
+            pnlRight.Location = new Point(480, 0);
+            pnlRight.Name = "pnlRight";
+            pnlRight.Size = new Size(520, 724);
+            pnlRight.TabIndex = 1;
+            // 
             // lblProtectedText
-            //
-            this.lblProtectedText.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblProtectedText.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblProtectedText.Location = new System.Drawing.Point(80, 575);
-            this.lblProtectedText.Name = "lblProtectedText";
-            this.lblProtectedText.Size = new System.Drawing.Size(440, 36);
-            this.lblProtectedText.Text = "Passwords are BCrypt-hashed and stored in MongoDB.\r\nPlain-text passwords are never stored.";
-            //
+            // 
+            lblProtectedText.Font = new Font("Segoe UI", 8F);
+            lblProtectedText.ForeColor = Color.FromArgb(107, 122, 153);
+            lblProtectedText.Location = new Point(80, 575);
+            lblProtectedText.Name = "lblProtectedText";
+            lblProtectedText.Size = new Size(440, 36);
+            lblProtectedText.TabIndex = 0;
+            lblProtectedText.Text = "Passwords are BCrypt-hashed and stored in MongoDB.\r\nPlain-text passwords are never stored.";
+            // 
+            // lblProtected
+            // 
+            lblProtected.AutoSize = true;
+            lblProtected.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
+            lblProtected.ForeColor = Color.FromArgb(26, 92, 219);
+            lblProtected.Location = new Point(80, 555);
+            lblProtected.Name = "lblProtected";
+            lblProtected.Size = new Size(115, 12);
+            lblProtected.TabIndex = 1;
+            lblProtected.Text = "PROTECTED BY DESIGN";
+            // 
+            // lblAccess
+            // 
+            lblAccess.AutoSize = true;
+            lblAccess.Font = new Font("Segoe UI", 8F);
+            lblAccess.ForeColor = Color.FromArgb(107, 122, 153);
+            lblAccess.Location = new Point(80, 502);
+            lblAccess.Name = "lblAccess";
+            lblAccess.Size = new Size(125, 13);
+            lblAccess.TabIndex = 2;
+            lblAccess.Text = "Student accounts only.";
+            // 
+            // lblError
+            // 
+            lblError.Font = new Font("Segoe UI", 9F);
+            lblError.ForeColor = Color.Firebrick;
+            lblError.Location = new Point(80, 478);
+            lblError.Name = "lblError";
+            lblError.Size = new Size(440, 20);
+            lblError.TabIndex = 3;
+            // 
+            // btnSignIn
+            // 
+            btnSignIn.Location = new Point(77, 427);
+            btnSignIn.Name = "btnSignIn";
+            btnSignIn.Size = new Size(440, 48);
+            btnSignIn.TabIndex = 7;
+            btnSignIn.Text = "Sign in";
+            btnSignIn.Click += btnSignIn_Click;
+            // 
+            // lnkShowPassword
+            // 
+            lnkShowPassword.AutoSize = true;
+            lnkShowPassword.Location = new Point(470, 411);
+            lnkShowPassword.Name = "lnkShowPassword";
+            lnkShowPassword.Size = new Size(36, 15);
+            lnkShowPassword.TabIndex = 5;
+            lnkShowPassword.TabStop = true;
+            lnkShowPassword.Text = "Show";
+            lnkShowPassword.LinkClicked += lnkShowPassword_LinkClicked;
+            // 
+            // txtPassword
+            // 
+            txtPassword.BackColor = Color.FromArgb(242, 245, 250);
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.Font = new Font("Segoe UI", 11F);
+            txtPassword.Location = new Point(80, 335);
+            txtPassword.MaxLength = 100;
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(380, 27);
+            txtPassword.TabIndex = 4;
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.KeyDown += txtPassword_KeyDown;
+            // 
+            // lblPassLabel
+            // 
+            lblPassLabel.AutoSize = true;
+            lblPassLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblPassLabel.ForeColor = Color.FromArgb(20, 40, 75);
+            lblPassLabel.Location = new Point(80, 310);
+            lblPassLabel.Name = "lblPassLabel";
+            lblPassLabel.Size = new Size(59, 15);
+            lblPassLabel.TabIndex = 8;
+            lblPassLabel.Text = "Password";
+            // 
+            // txtUsername
+            // 
+            txtUsername.BackColor = Color.FromArgb(242, 245, 250);
+            txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.Font = new Font("Segoe UI", 11F);
+            txtUsername.Location = new Point(80, 260);
+            txtUsername.MaxLength = 100;
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(440, 27);
+            txtUsername.TabIndex = 3;
+            // 
+            // lblUserLabel
+            // 
+            lblUserLabel.AutoSize = true;
+            lblUserLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblUserLabel.ForeColor = Color.FromArgb(20, 40, 75);
+            lblUserLabel.Location = new Point(80, 235);
+            lblUserLabel.Name = "lblUserLabel";
+            lblUserLabel.Size = new Size(189, 15);
+            lblUserLabel.TabIndex = 9;
+            lblUserLabel.Text = "Email address or student number";
+            // 
+            // lblChoose
+            // 
+            lblChoose.AutoSize = true;
+            lblChoose.Font = new Font("Segoe UI", 9F);
+            lblChoose.ForeColor = Color.FromArgb(107, 122, 153);
+            lblChoose.Location = new Point(80, 188);
+            lblChoose.Name = "lblChoose";
+            lblChoose.Size = new Size(228, 15);
+            lblChoose.TabIndex = 10;
+            lblChoose.Text = "Use your student number or school email.";
+            // 
+            // lblSignIn
+            // 
+            lblSignIn.AutoSize = true;
+            lblSignIn.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblSignIn.ForeColor = Color.FromArgb(20, 40, 75);
+            lblSignIn.Location = new Point(74, 130);
+            lblSignIn.Name = "lblSignIn";
+            lblSignIn.Size = new Size(313, 37);
+            lblSignIn.TabIndex = 11;
+            lblSignIn.Text = "Sign in to your account";
+            // 
+            // lblWelcome
+            // 
+            lblWelcome.AutoSize = true;
+            lblWelcome.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
+            lblWelcome.ForeColor = Color.FromArgb(26, 92, 219);
+            lblWelcome.Location = new Point(80, 110);
+            lblWelcome.Name = "lblWelcome";
+            lblWelcome.Size = new Size(82, 12);
+            lblWelcome.TabIndex = 12;
+            lblWelcome.Text = "WELCOME BACK";
+            // 
             // LoginForm
-            //
-            this.AcceptButton = this.btnSignIn;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 720);
-            this.Controls.Add(this.pnlRight);
-            this.Controls.Add(this.pnlLeft);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
-            this.MaximizeBox = true;
-            this.MinimumSize = new System.Drawing.Size(1000, 720);
-            this.Name = "LoginForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "STI E-Registrar";
-            this.Load += new System.EventHandler(this.LoginForm_Load);
-            this.pnlLeft.ResumeLayout(false);
-            this.pnlLeft.PerformLayout();
-            this.pnlPath.ResumeLayout(false);
-            this.pnlPath.PerformLayout();
-            this.pnlRight.ResumeLayout(false);
-            this.pnlRight.PerformLayout();
-            this.ResumeLayout(false);
+            // 
+            AcceptButton = btnSignIn;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1000, 724);
+            Controls.Add(pnlRight);
+            Controls.Add(pnlLeft);
+            MinimumSize = new Size(1000, 720);
+            Name = "LoginForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "STI E-Registrar";
+            Load += LoginForm_Load;
+            pnlLeft.ResumeLayout(false);
+            pnlLeft.PerformLayout();
+            pnlPath.ResumeLayout(false);
+            pnlPath.PerformLayout();
+            pnlRight.ResumeLayout(false);
+            pnlRight.PerformLayout();
+            ResumeLayout(false);
         }
 
         #endregion

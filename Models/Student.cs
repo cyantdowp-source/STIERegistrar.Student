@@ -15,7 +15,6 @@ namespace STIERegistrar.Models
         public string Email { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        /// <summary>Shown in combo boxes.</summary>
         public override string ToString()
         {
             return StudentNumber + " - " + FullName;

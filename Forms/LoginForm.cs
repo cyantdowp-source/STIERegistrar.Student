@@ -3,7 +3,6 @@ using STIERegistrar.Services;
 
 namespace STIERegistrar.Forms
 {
-    /// <summary>Login screen for students.</summary>
     public partial class LoginForm : Form
     {
         private readonly AuthService _auth = new AuthService();
@@ -14,7 +13,6 @@ namespace STIERegistrar.Forms
             UiHelper.StyleButton(btnSignIn, true);
         }
 
-        // ---------- Keep the sign-in box in the middle when the window is resized ----------
         private readonly Dictionary<Control, Point> _original = new Dictionary<Control, Point>();
         private Rectangle _box;   // bounding box of all the sign-in controls
 

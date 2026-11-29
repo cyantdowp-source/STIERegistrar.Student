@@ -1,15 +1,6 @@
 namespace STIERegistrar.Helpers
 {
-    /// <summary>
-    /// Makes a page (UserControl) resize with the window.
-    /// Call ResponsiveHelper.Apply(this) right after InitializeComponent().
-    ///
-    /// How it works:
-    ///  1. Big boxes (cards, grids, panels) grow and shrink with the window width.
-    ///  2. Buttons on the right side stay stuck to the right edge.
-    ///  3. The last panel that holds a grid or chart also grows with the window height.
-    ///  4. Controls inside a panel get Anchors, so they follow their panel.
-    /// </summary>
+
     public static class ResponsiveHelper
     {
         private enum Mode { Left, Right, Stretch }
@@ -28,7 +19,7 @@ namespace STIERegistrar.Helpers
 
         public static void Apply(UserControl page)
         {
-            // At this moment the page still has its design size (set in the designer).
+
             int designWidth = page.Width;
             int designHeight = page.Height;
 
@@ -38,7 +29,6 @@ namespace STIERegistrar.Helpers
 
             int maxBottom = top.Max(c => c.Bottom);
 
-            // Find the big data panels at the bottom (they will grow with the height).
             var tall = top.Where(c => IsBigDataBox(c) && c.Bottom >= maxBottom - 15).ToList();
             foreach (Control c in top)
             {
@@ -68,10 +58,8 @@ namespace STIERegistrar.Helpers
                 items.Add(item);
             }
 
-            // Inner controls follow their panel with Anchors.
             foreach (Control c in top) AnchorChildren(c);
 
-            // Top-level controls are placed by this helper, so stop WinForms from moving them.
             foreach (Item item in items) item.Control.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             page.Resize += (s, e) => Relayout(page, items, designWidth);
@@ -112,8 +100,6 @@ namespace STIERegistrar.Helpers
             page.ResumeLayout(true);
         }
 
-        // ---------- Helpers ----------
-
         private static bool IsStretchType(Control c)
         {
             return c is Panel || c is DataGridView || c is TextBox
@@ -125,7 +111,6 @@ namespace STIERegistrar.Helpers
             return c is DataGridView;
         }
 
-        /// <summary>A grid, or a panel where a grid uses most of the height.</summary>
         private static bool IsBigDataBox(Control c)
         {
             if (c.Height < 150) return false;
@@ -134,7 +119,6 @@ namespace STIERegistrar.Helpers
             return c.Controls.Cast<Control>().Any(x => IsData(x) && x.Height >= c.Height * 0.5);
         }
 
-        /// <summary>Sets Anchor on the controls inside a panel, based on where they sit.</summary>
         private static void AnchorChildren(Control parent)
         {
             if (!(parent is Panel)) return;
@@ -147,7 +131,6 @@ namespace STIERegistrar.Helpers
 
                 AnchorStyles anchor;
 
-                // Horizontal: wide controls stretch, right-side controls stick to the right.
                 if (IsStretchType(c) && c.Width >= pw * 0.55)
                     anchor = AnchorStyles.Left | AnchorStyles.Right;
                 else if (c.Left + c.Width / 2 > pw * 0.6)
@@ -155,7 +138,6 @@ namespace STIERegistrar.Helpers
                 else
                     anchor = AnchorStyles.Left;
 
-                // Vertical: big grids and charts grow, bottom items stick to the bottom.
                 if (IsData(c) && c.Height >= ph * 0.5)
                     anchor |= AnchorStyles.Top | AnchorStyles.Bottom;
                 else if (c.Top > ph * 0.82)

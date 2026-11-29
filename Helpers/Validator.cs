@@ -2,10 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace STIERegistrar.Helpers
 {
-    /// <summary>
-    /// Simple input checks. Each method returns an error message,
-    /// or null when the input is fine.
-    /// </summary>
     public static class Validator
     {
         public static string Required(string value, string fieldName)
@@ -24,7 +20,6 @@ namespace STIERegistrar.Helpers
             return null;
         }
 
-        /// <summary>Student number looks like 2024-01842.</summary>
         public static string StudentNumber(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
@@ -43,7 +38,6 @@ namespace STIERegistrar.Helpers
             return null;
         }
 
-        /// <summary>Returns the first error found, or null if all are fine.</summary>
         public static string FirstError(params string[] errors)
         {
             foreach (string e in errors)

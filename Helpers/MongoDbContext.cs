@@ -5,10 +5,7 @@ using STIERegistrar.Models;
 
 namespace STIERegistrar.Helpers
 {
-    /// <summary>
-    /// Connects to MongoDB and gives the services their collections.
-    /// Forms never use this class. Only Services do.
-    /// </summary>
+
     public class MongoDbContext
     {
         private readonly IMongoDatabase _database;
@@ -16,8 +13,9 @@ namespace STIERegistrar.Helpers
         public IMongoCollection<User> Users { get; }
         public IMongoCollection<Student> Students { get; }
         public IMongoCollection<Request> Requests { get; }
+        public IMongoCollection<Document> Documents { get; }
 
-        // One shared instance for the whole app.
+
         private static MongoDbContext _instance;
         public static MongoDbContext Instance
         {
@@ -30,7 +28,7 @@ namespace STIERegistrar.Helpers
 
         private MongoDbContext()
         {
-            // Defaults, used if appsettings.json is missing.
+
             string connection = "mongodb://localhost:27017";
             string dbName = "STIERegistrar_DB";
 
@@ -48,7 +46,7 @@ namespace STIERegistrar.Helpers
             }
             catch
             {
-                // If the file is broken, we keep the defaults.
+
             }
 
             var client = new MongoClient(connection);
@@ -57,12 +55,12 @@ namespace STIERegistrar.Helpers
             Users = _database.GetCollection<User>("Users");
             Students = _database.GetCollection<Student>("Students");
             Requests = _database.GetCollection<Request>("Requests");
+            Documents = _database.GetCollection<Document>("Documents");
         }
 
-        /// <summary>Run once at startup. Makes indexes and adds starter data.</summary>
         public async Task InitializeAsync()
         {
-            // Unique student number / email, only for users that have one.
+
             await Users.Indexes.CreateOneAsync(new CreateIndexModel<User>(
                 Builders<User>.IndexKeys.Ascending(u => u.Email),
                 new CreateIndexOptions<User>
@@ -87,44 +85,70 @@ namespace STIERegistrar.Helpers
                 Builders<Request>.IndexKeys.Ascending(r => r.TrackingNumber),
                 new CreateIndexOptions { Unique = true }));
 
+            await Documents.Indexes.CreateOneAsync(new CreateIndexModel<Document>(
+                Builders<Document>.IndexKeys.Ascending(d => d.Name),
+                new CreateIndexOptions { Unique = true }));
+
+            await SeedDocumentsAsync();
             await SeedAsync();
         }
 
-        /// <summary>Adds a sample student and a few sample requests when the database is empty.</summary>
+        private async Task SeedDocumentsAsync()
+        {
+            if (await Documents.CountDocumentsAsync(FilterDefinition<Document>.Empty) > 0) return;
+
+            await Documents.InsertManyAsync(new[]
+            {
+                NewDocument("Transcript of Records", "Official record of all your subjects and grades.", 250),
+                NewDocument("Certificate of Enrollment", "Proof that you are currently enrolled.", 100),
+                NewDocument("Good Moral Certificate", "Certifies your conduct while studying at the school.", 100),
+                NewDocument("Certificate of Grades", "Your grades for a chosen term.", 100),
+                NewDocument("Honorable Dismissal", "Needed when transferring to another school.", 200),
+                NewDocument("Certified True Copy", "Certified copy of a document on file.", 50)
+            });
+        }
+
+        private Document NewDocument(string name, string description, decimal fee)
+        {
+            return new Document { Name = name, Description = description, Fee = fee };
+        }
+
         private async Task SeedAsync()
         {
             if (await Users.CountDocumentsAsync(FilterDefinition<User>.Empty) > 0) return;
 
             var student = new Student
             {
-                StudentNumber = "2024-01842",
-                FullName = "Alyssa Reyes",
+                StudentNumber = "02000394483",
+                FullName = "Sophia Antonini",
                 Program = "BSIT",
                 YearLevel = 3,
-                Email = "alyssa@campus.edu"
+                Email = "sophia@campus.edu"
             };
             await Students.InsertOneAsync(student);
 
             await Users.InsertOneAsync(new User
             {
-                FullName = "Alyssa Reyes",
-                Email = "alyssa@campus.edu",
-                StudentNumber = "2024-01842",
+                FullName = "Sophia Antonini",
+                Email = "sophia@campus.edu",
+                StudentNumber = "02000394483",
                 StudentId = student.Id,
                 Role = "Student",
                 PasswordHash = PasswordHelper.Hash("student123")
             });
 
-            // Sample requests, so the dashboard has something to show.
+            List<Document> docs = await Documents.Find(FilterDefinition<Document>.Empty).ToListAsync();
+            ObjectId IdOf(string name) => docs.FirstOrDefault(d => d.Name == name)?.Id ?? ObjectId.GenerateNewId();
+
             await Requests.InsertManyAsync(new[]
             {
-                NewSample(student, "OSDR-2026-00001", "Transcript of Records", 250, 1, false, RequestStatus.Processing, 2),
-                NewSample(student, "OSDR-2026-00002", "Certificate of Enrollment", 100, 1, true, RequestStatus.ReadyForPickup, 5),
-                NewSample(student, "OSDR-2026-00003", "Good Moral Certificate", 100, 2, false, RequestStatus.Released, 20)
+                NewSample(student, "OSDR-2026-00001", IdOf("Transcript of Records"), "Transcript of Records", 250, 1, false, RequestStatus.Processing, 2),
+                NewSample(student, "OSDR-2026-00002", IdOf("Certificate of Enrollment"), "Certificate of Enrollment", 100, 1, true, RequestStatus.ReadyForPickup, 5),
+                NewSample(student, "OSDR-2026-00003", IdOf("Good Moral Certificate"), "Good Moral Certificate", 100, 2, false, RequestStatus.Released, 20)
             });
         }
 
-        private Request NewSample(Student s, string tracking, string document, decimal fee,
+        private Request NewSample(Student s, string tracking, ObjectId documentId, string document, decimal fee,
                                   int copies, bool rush, string status, int daysAgo)
         {
             decimal rushFee = rush ? 150m : 0m;
@@ -133,7 +157,7 @@ namespace STIERegistrar.Helpers
                 TrackingNumber = tracking,
                 StudentId = s.Id,
                 StudentName = s.FullName,
-                DocumentId = ObjectId.GenerateNewId(),
+                DocumentId = documentId,
                 DocumentName = document,
                 Copies = copies,
                 Purpose = "Sample data",

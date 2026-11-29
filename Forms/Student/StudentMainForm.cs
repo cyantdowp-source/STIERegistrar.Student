@@ -35,18 +35,20 @@ namespace STIERegistrar.Forms
             LoadPage(new StudentDashboardControl(this), btnDashboard);
         }
 
-        // These pages are still being built.
         public void ShowNewRequest()
         {
-            UiHelper.ShowInfo("The New request page is coming soon.");
+            LoadPage(new NewRequestControl(this), btnNewRequest);
         }
 
+        /// <summary>
+        /// Opens the Track page. If a tracking number is given, that request
+        /// is selected as soon as the page loads.
+        /// </summary>
         public void ShowTrack(string trackingNumber = null)
         {
-            UiHelper.ShowInfo("The Track a request page is coming soon.");
+            LoadPage(new TrackRequestControl(this, trackingNumber), btnTrack);
         }
 
-        // ---------- Sidebar ----------
         private void StyleSidebar()
         {
             foreach (Button b in new[] { btnDashboard, btnNewRequest, btnTrack, btnSignOut })
@@ -80,7 +82,7 @@ namespace STIERegistrar.Forms
         private void btnSignOut_Click(object sender, EventArgs e)
         {
             if (!UiHelper.Confirm("Sign out now?")) return;
-            Session.Logout();   // Program.cs shows the login again
+            Session.Logout();
             Close();
         }
     }

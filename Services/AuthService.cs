@@ -8,10 +8,6 @@ namespace STIERegistrar.Services
     {
         private readonly MongoDbContext _db = MongoDbContext.Instance;
 
-        /// <summary>
-        /// Checks the student login. Returns the User if correct, or null if not.
-        /// Students use their student number or email.
-        /// </summary>
         public async Task<User> LoginAsync(string username, string password)
         {
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
@@ -28,12 +24,10 @@ namespace STIERegistrar.Services
             User user = await _db.Users.Find(filter).FirstOrDefaultAsync();
             if (user == null || !user.IsActive) return null;
 
-            // Compare the typed password with the saved hash.
             if (!PasswordHelper.Verify(password, user.PasswordHash)) return null;
 
             Session.Login(user);
 
-            // Load the student record.
             if (user.StudentId.HasValue)
             {
                 Session.CurrentStudent = await _db.Students
