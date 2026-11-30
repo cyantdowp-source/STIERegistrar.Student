@@ -5,7 +5,6 @@ using STIERegistrar.Models;
 
 namespace STIERegistrar.Helpers
 {
-
     public class MongoDbContext
     {
         private readonly IMongoDatabase _database;
@@ -14,7 +13,6 @@ namespace STIERegistrar.Helpers
         public IMongoCollection<Student> Students { get; }
         public IMongoCollection<Request> Requests { get; }
         public IMongoCollection<Document> Documents { get; }
-
 
         private static MongoDbContext _instance;
         public static MongoDbContext Instance
@@ -28,7 +26,6 @@ namespace STIERegistrar.Helpers
 
         private MongoDbContext()
         {
-
             string connection = "mongodb://localhost:27017";
             string dbName = "STIERegistrar_DB";
 
@@ -46,7 +43,6 @@ namespace STIERegistrar.Helpers
             }
             catch
             {
-
             }
 
             var client = new MongoClient(connection);
@@ -60,7 +56,6 @@ namespace STIERegistrar.Helpers
 
         public async Task InitializeAsync()
         {
-
             await Users.Indexes.CreateOneAsync(new CreateIndexModel<User>(
                 Builders<User>.IndexKeys.Ascending(u => u.Email),
                 new CreateIndexOptions<User>
@@ -96,7 +91,6 @@ namespace STIERegistrar.Helpers
         private async Task SeedDocumentsAsync()
         {
             if (await Documents.CountDocumentsAsync(FilterDefinition<Document>.Empty) > 0) return;
-
             await Documents.InsertManyAsync(new[]
             {
                 NewDocument("Transcript of Records", "Official record of all your subjects and grades.", 250),
@@ -116,30 +110,26 @@ namespace STIERegistrar.Helpers
         private async Task SeedAsync()
         {
             if (await Users.CountDocumentsAsync(FilterDefinition<User>.Empty) > 0) return;
-
             var student = new Student
             {
                 StudentNumber = "02000394483",
-                FullName = "Sophia Antonini",
+                FullName = "Sean Samonte",
                 Program = "BSIT",
                 YearLevel = 3,
-                Email = "sophia@campus.edu"
+                Email = "sean@campus.edu"
             };
             await Students.InsertOneAsync(student);
-
             await Users.InsertOneAsync(new User
             {
-                FullName = "Sophia Antonini",
-                Email = "sophia@campus.edu",
+                FullName = "Sean Samonte",
+                Email = "sean@campus.edu",
                 StudentNumber = "02000394483",
                 StudentId = student.Id,
                 Role = "Student",
                 PasswordHash = PasswordHelper.Hash("student123")
             });
-
             List<Document> docs = await Documents.Find(FilterDefinition<Document>.Empty).ToListAsync();
             ObjectId IdOf(string name) => docs.FirstOrDefault(d => d.Name == name)?.Id ?? ObjectId.GenerateNewId();
-
             await Requests.InsertManyAsync(new[]
             {
                 NewSample(student, "OSDR-2026-00001", IdOf("Transcript of Records"), "Transcript of Records", 250, 1, false, RequestStatus.Processing, 2),
