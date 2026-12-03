@@ -6,6 +6,8 @@ namespace STIERegistrar.Services
 {
     public class AuthService
     {
+        private static readonly string[] AllowedRoles = { "Student", "Registrar" };
+
         private readonly MongoDbContext _db = MongoDbContext.Instance;
 
         public async Task<User> LoginAsync(string username, string password)
@@ -16,7 +18,7 @@ namespace STIERegistrar.Services
             username = username.Trim();
 
             var filter = Builders<User>.Filter.And(
-                Builders<User>.Filter.Eq(u => u.Role, "Student"),
+                Builders<User>.Filter.In(u => u.Role, AllowedRoles),
                 Builders<User>.Filter.Or(
                     Builders<User>.Filter.Eq(u => u.Email, username.ToLower()),
                     Builders<User>.Filter.Eq(u => u.StudentNumber, username)));

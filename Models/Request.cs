@@ -11,10 +11,10 @@ namespace STIERegistrar.Models
         public string TrackingNumber { get; set; }
 
         public ObjectId StudentId { get; set; }
-        public string StudentName { get; set; }   
+        public string StudentName { get; set; }
 
         public ObjectId DocumentId { get; set; }
-        public string DocumentName { get; set; }  
+        public string DocumentName { get; set; }
 
         public int Copies { get; set; } = 1;
         public string Purpose { get; set; }
@@ -26,6 +26,7 @@ namespace STIERegistrar.Models
 
         public string Status { get; set; } = RequestStatus.Pending;
         public string Delivery { get; set; } = "Pick-up at Registrar's Office";
+        public bool ReadyAlertShown { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

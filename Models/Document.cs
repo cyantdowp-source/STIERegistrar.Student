@@ -3,7 +3,6 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace STIERegistrar.Models
 {
-    /// <summary>A document the registrar offers (Transcript of Records, etc.) and its fee.</summary>
     public class Document
     {
         [BsonId]
@@ -11,7 +10,11 @@ namespace STIERegistrar.Models
 
         public string Name { get; set; }
         public string Description { get; set; }
-        public decimal Fee { get; set; }
+
+        [BsonElement("Fee")]
+        public decimal BaseFee { get; set; }
+
+        public decimal RushFee { get; set; } = 150m;
         public bool IsActive { get; set; } = true;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
@@ -20,4 +23,4 @@ namespace STIERegistrar.Models
             return Name;
         }
     }
-}
+} 

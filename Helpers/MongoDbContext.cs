@@ -13,6 +13,8 @@ namespace STIERegistrar.Helpers
         public IMongoCollection<Student> Students { get; }
         public IMongoCollection<Request> Requests { get; }
         public IMongoCollection<Document> Documents { get; }
+        public IMongoCollection<Payment> Payments { get; }
+        public IMongoCollection<StatusHistory> StatusHistory { get; }
 
         private static MongoDbContext _instance;
         public static MongoDbContext Instance
@@ -52,6 +54,8 @@ namespace STIERegistrar.Helpers
             Students = _database.GetCollection<Student>("Students");
             Requests = _database.GetCollection<Request>("Requests");
             Documents = _database.GetCollection<Document>("Documents");
+            Payments = _database.GetCollection<Payment>("Payments");
+            StatusHistory = _database.GetCollection<StatusHistory>("StatusHistory");
         }
 
         public async Task InitializeAsync()
@@ -84,8 +88,41 @@ namespace STIERegistrar.Helpers
                 Builders<Document>.IndexKeys.Ascending(d => d.Name),
                 new CreateIndexOptions { Unique = true }));
 
+            await Payments.Indexes.CreateOneAsync(new CreateIndexModel<Payment>(
+                Builders<Payment>.IndexKeys.Ascending(p => p.RequestId)));
+
+            await StatusHistory.Indexes.CreateOneAsync(new CreateIndexModel<StatusHistory>(
+                Builders<StatusHistory>.IndexKeys.Ascending(h => h.RequestId)));
+
             await SeedDocumentsAsync();
             await SeedAsync();
+            await RelinkRequestDocumentsAsync();
+            await SeedRegistrarAsync();
+        }
+
+        private async Task RelinkRequestDocumentsAsync()
+        {
+            List<Document> docs = await Documents.Find(FilterDefinition<Document>.Empty).ToListAsync();
+            foreach (Document d in docs)
+            {
+                await Requests.UpdateManyAsync(
+                    r => r.DocumentName == d.Name && r.DocumentId != d.Id,
+                    Builders<Request>.Update.Set(r => r.DocumentId, d.Id));
+            }
+        }
+
+        private async Task SeedRegistrarAsync()
+        {
+            var filter = Builders<User>.Filter.Eq(u => u.Role, "Registrar");
+            if (await Users.CountDocumentsAsync(filter) > 0) return;
+
+            await Users.InsertOneAsync(new User
+            {
+                FullName = "Registrar Office",
+                Email = "registrar@campus.edu",
+                Role = "Registrar",
+                PasswordHash = PasswordHelper.Hash("registrar123")
+            });
         }
 
         private async Task SeedDocumentsAsync()
@@ -104,7 +141,7 @@ namespace STIERegistrar.Helpers
 
         private Document NewDocument(string name, string description, decimal fee)
         {
-            return new Document { Name = name, Description = description, Fee = fee };
+            return new Document { Name = name, Description = description, BaseFee = fee };
         }
 
         private async Task SeedAsync()
