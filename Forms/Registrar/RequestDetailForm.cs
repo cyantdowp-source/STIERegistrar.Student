@@ -19,13 +19,26 @@ namespace STIERegistrar.Forms
         private readonly ObjectId _requestId;
         private Request _request;
         private Payment _payment;
+        private readonly ToolTip _tip = new ToolTip();
+
+        private const string ReasonPrompt = "Select a reason...";
+
+        private static readonly string[] RejectReasons =
+        {
+            "Incomplete or unclear request details",
+            "Payment not received or not valid",
+            "Required documents were not submitted",
+            "Unsettled account or clearance with the school",
+            "Requested document is not available",
+            "Duplicate of an existing request",
+            "Request does not match the student's records"
+        };
 
         public RequestDetailForm(ObjectId requestId)
         {
             _requestId = requestId;
             InitializeComponent();
 
-            UiHelper.StyleButton(btnEdit, false);
             UiHelper.StyleButton(btnDelete, false);
             btnDelete.BackColor = Color.White;
             btnDelete.ForeColor = UiHelper.TextMuted;
@@ -35,6 +48,10 @@ namespace STIERegistrar.Forms
             btnReject.ForeColor = UiHelper.Blue;
             btnReject.Cursor = Cursors.Hand;
             UiHelper.StyleGrid(dgvStatusHistory);
+
+            cboRejectReason.Items.Add(ReasonPrompt);
+            cboRejectReason.Items.AddRange(RejectReasons);
+            cboRejectReason.SelectedIndex = 0;
         }
 
         private async void RequestDetailForm_Load(object sender, EventArgs e)
@@ -73,11 +90,14 @@ namespace STIERegistrar.Forms
                 lblStudentVal.Text = _request.StudentName + (student != null ? " · " + student.StudentNumber : "");
                 lblProgramVal.Text = student != null ? student.Program + " · Year " + student.YearLevel : "-";
                 lblPurposeVal.Text = _request.Purpose;
-                lblDocumentVal.Text = _request.DocumentName + " · " + _request.Copies + (_request.Copies == 1 ? " copy" : " copies");
+                string documents = _request.ItemsText + " · " + _request.Copies + (_request.Copies == 1 ? " copy" : " copies");
+                lblDocumentVal.AutoEllipsis = true;
+                lblDocumentVal.Text = documents;
+                _tip.SetToolTip(lblDocumentVal, documents);
                 lblDeliveryVal.Text = _request.Delivery;
 
                 // Payment
-                lblDocFee.Text = "₱" + (_request.DocumentFee * _request.Copies).ToString("N2");
+                lblDocFee.Text = "₱" + (_request.TotalAmount - _request.RushFee).ToString("N2");
                 lblRushFee.Text = "₱" + _request.RushFee.ToString("N2");
                 lblTotal.Text = "₱" + _request.TotalAmount.ToString("N2");
                 ShowPayment();
@@ -140,8 +160,7 @@ namespace STIERegistrar.Forms
             cboNextStatus.Enabled = !closed;
             btnUpdateStatus.Enabled = !closed;
             btnReject.Enabled = !closed;
-            txtRemarks.Enabled = !closed;
-            btnEdit.Enabled = _request.Status != RequestStatus.Released;
+            cboRejectReason.Enabled = !closed;
         }
 
         // ---------- Move forward ----------
@@ -156,34 +175,37 @@ namespace STIERegistrar.Forms
                 question += "\n\nThis also marks the payment as verified.";
             if (!UiHelper.Confirm(question)) return;
 
-            await ChangeStatusAsync(newStatus);
+            await ChangeStatusAsync(newStatus, string.Empty);
         }
 
         private async void btnReject_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtRemarks.Text))
+            if (cboRejectReason.SelectedIndex <= 0)
             {
-                UiHelper.ShowError("Please write the reason in Remarks first.");
-                txtRemarks.Focus();
+                UiHelper.ShowError("Please choose a reason for rejecting from the list first.");
+                cboRejectReason.Focus();
+                cboRejectReason.DroppedDown = true;
                 return;
             }
-            if (!UiHelper.Confirm("Reject this request?")) return;
 
-            await ChangeStatusAsync(RequestStatus.Rejected);
+            string reason = cboRejectReason.SelectedItem.ToString();
+            if (!UiHelper.Confirm("Reject this request?\n\nReason: " + reason)) return;
+
+            await ChangeStatusAsync(RequestStatus.Rejected, reason);
         }
 
-        private async Task ChangeStatusAsync(string newStatus)
+        private async Task ChangeStatusAsync(string newStatus, string remarks)
         {
             try
             {
-                string error = await _requests.ChangeStatusAsync(_request, newStatus, txtRemarks.Text.Trim());
+                string error = await _requests.ChangeStatusAsync(_request, newStatus, remarks);
                 if (error != null)
                 {
                     UiHelper.ShowError(error);
                     return;
                 }
 
-                txtRemarks.Clear();
+                cboRejectReason.SelectedIndex = 0;
                 await LoadAsync();
 
                 if (newStatus == RequestStatus.ReadyForPickup)
@@ -200,12 +222,6 @@ namespace STIERegistrar.Forms
         {
             if (_payment == null) return;
             using (var f = new ReceiptViewerForm(_payment.ReceiptFileName)) f.ShowDialog(this);
-        }
-
-        private async void btnEdit_Click(object sender, EventArgs e)
-        {
-            using (var f = new RequestEditForm(_request)) f.ShowDialog(this);
-            await LoadAsync();
         }
 
         private async void btnDelete_Click(object sender, EventArgs e)

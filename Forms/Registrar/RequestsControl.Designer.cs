@@ -53,7 +53,6 @@ namespace STIERegistrar.Forms
             this.colPriority = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colView = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.colEdit = new System.Windows.Forms.DataGridViewButtonColumn();
             this.colDelete = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPageInfo = new System.Windows.Forms.Label();
             this.btnPrevious = new System.Windows.Forms.Button();
@@ -369,7 +368,7 @@ namespace STIERegistrar.Forms
             this.dgvRequests.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvRequests.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
                 this.colTracking, this.colStudent, this.colDocument, this.colDate,
-                this.colPriority, this.colStatus, this.colView, this.colEdit, this.colDelete });
+                this.colPriority, this.colStatus, this.colView, this.colDelete });
             this.dgvRequests.Location = new System.Drawing.Point(18, 48);
             this.dgvRequests.Name = "dgvRequests";
             this.dgvRequests.Size = new System.Drawing.Size(874, 284);
@@ -409,18 +408,10 @@ namespace STIERegistrar.Forms
             // colView
             //
             this.colView.FillWeight = 45F;
-            this.colView.HeaderText = "";
+            this.colView.HeaderText = "ACTIONS";
             this.colView.Name = "colView";
             this.colView.Text = "View";
             this.colView.UseColumnTextForButtonValue = true;
-            //
-            // colEdit
-            //
-            this.colEdit.FillWeight = 45F;
-            this.colEdit.HeaderText = "ACTIONS";
-            this.colEdit.Name = "colEdit";
-            this.colEdit.Text = "Edit";
-            this.colEdit.UseColumnTextForButtonValue = true;
             //
             // colDelete
             //
@@ -538,7 +529,6 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.DataGridViewTextBoxColumn colPriority;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
         private System.Windows.Forms.DataGridViewButtonColumn colView;
-        private System.Windows.Forms.DataGridViewButtonColumn colEdit;
         private System.Windows.Forms.DataGridViewButtonColumn colDelete;
         private System.Windows.Forms.Label lblPageInfo;
         private System.Windows.Forms.Button btnPrevious;

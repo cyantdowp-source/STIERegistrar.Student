@@ -54,22 +54,22 @@ namespace STIERegistrar.Forms
             this.lblExportNote = new System.Windows.Forms.Label();
             this.lblPendingName = new System.Windows.Forms.Label();
             this.lblPendingCount = new System.Windows.Forms.Label();
-            this.barPending = new System.Windows.Forms.ProgressBar();
+            this.barPending = new STIERegistrar.Forms.ColorBar();
             this.lblApprovedName = new System.Windows.Forms.Label();
             this.lblApprovedCount = new System.Windows.Forms.Label();
-            this.barApproved = new System.Windows.Forms.ProgressBar();
+            this.barApproved = new STIERegistrar.Forms.ColorBar();
             this.lblProcessingName = new System.Windows.Forms.Label();
             this.lblProcessingCount = new System.Windows.Forms.Label();
-            this.barProcessing = new System.Windows.Forms.ProgressBar();
+            this.barProcessing = new STIERegistrar.Forms.ColorBar();
             this.lblReadyName = new System.Windows.Forms.Label();
             this.lblReadyCount = new System.Windows.Forms.Label();
-            this.barReady = new System.Windows.Forms.ProgressBar();
+            this.barReady = new STIERegistrar.Forms.ColorBar();
             this.lblReleasedName = new System.Windows.Forms.Label();
             this.lblReleasedCount = new System.Windows.Forms.Label();
-            this.barReleased = new System.Windows.Forms.ProgressBar();
+            this.barReleased = new STIERegistrar.Forms.ColorBar();
             this.lblRejectedName = new System.Windows.Forms.Label();
             this.lblRejectedCount = new System.Windows.Forms.Label();
-            this.barRejected = new System.Windows.Forms.ProgressBar();
+            this.barRejected = new STIERegistrar.Forms.ColorBar();
             this.dlgSave = new System.Windows.Forms.SaveFileDialog();
             this.pnlFilters.SuspendLayout();
             this.pnlCard1.SuspendLayout();
@@ -465,7 +465,6 @@ namespace STIERegistrar.Forms
             this.barPending.Location = new System.Drawing.Point(18, 112);
             this.barPending.Name = "barPending";
             this.barPending.Size = new System.Drawing.Size(268, 8);
-            this.barPending.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // lblApprovedName
@@ -492,7 +491,6 @@ namespace STIERegistrar.Forms
             this.barApproved.Location = new System.Drawing.Point(18, 150);
             this.barApproved.Name = "barApproved";
             this.barApproved.Size = new System.Drawing.Size(268, 8);
-            this.barApproved.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // lblProcessingName
@@ -519,7 +517,6 @@ namespace STIERegistrar.Forms
             this.barProcessing.Location = new System.Drawing.Point(18, 188);
             this.barProcessing.Name = "barProcessing";
             this.barProcessing.Size = new System.Drawing.Size(268, 8);
-            this.barProcessing.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // lblReadyName
@@ -546,7 +543,6 @@ namespace STIERegistrar.Forms
             this.barReady.Location = new System.Drawing.Point(18, 226);
             this.barReady.Name = "barReady";
             this.barReady.Size = new System.Drawing.Size(268, 8);
-            this.barReady.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // lblReleasedName
@@ -573,7 +569,6 @@ namespace STIERegistrar.Forms
             this.barReleased.Location = new System.Drawing.Point(18, 264);
             this.barReleased.Name = "barReleased";
             this.barReleased.Size = new System.Drawing.Size(268, 8);
-            this.barReleased.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // lblRejectedName
@@ -600,7 +595,6 @@ namespace STIERegistrar.Forms
             this.barRejected.Location = new System.Drawing.Point(18, 302);
             this.barRejected.Name = "barRejected";
             this.barRejected.Size = new System.Drawing.Size(268, 8);
-            this.barRejected.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
 
             //
             // dlgSave
@@ -684,22 +678,22 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblExportNote;
         private System.Windows.Forms.Label lblPendingName;
         private System.Windows.Forms.Label lblPendingCount;
-        private System.Windows.Forms.ProgressBar barPending;
+        private STIERegistrar.Forms.ColorBar barPending;
         private System.Windows.Forms.Label lblApprovedName;
         private System.Windows.Forms.Label lblApprovedCount;
-        private System.Windows.Forms.ProgressBar barApproved;
+        private STIERegistrar.Forms.ColorBar barApproved;
         private System.Windows.Forms.Label lblProcessingName;
         private System.Windows.Forms.Label lblProcessingCount;
-        private System.Windows.Forms.ProgressBar barProcessing;
+        private STIERegistrar.Forms.ColorBar barProcessing;
         private System.Windows.Forms.Label lblReadyName;
         private System.Windows.Forms.Label lblReadyCount;
-        private System.Windows.Forms.ProgressBar barReady;
+        private STIERegistrar.Forms.ColorBar barReady;
         private System.Windows.Forms.Label lblReleasedName;
         private System.Windows.Forms.Label lblReleasedCount;
-        private System.Windows.Forms.ProgressBar barReleased;
+        private STIERegistrar.Forms.ColorBar barReleased;
         private System.Windows.Forms.Label lblRejectedName;
         private System.Windows.Forms.Label lblRejectedCount;
-        private System.Windows.Forms.ProgressBar barRejected;
+        private STIERegistrar.Forms.ColorBar barRejected;
         private System.Windows.Forms.SaveFileDialog dlgSave;
     }
 }

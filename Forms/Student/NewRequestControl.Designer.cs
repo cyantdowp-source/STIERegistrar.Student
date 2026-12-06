@@ -19,11 +19,13 @@ namespace STIERegistrar.Forms
             this.lblSub = new System.Windows.Forms.Label();
             this.pnlForm = new System.Windows.Forms.Panel();
             this.lblDocLabel = new System.Windows.Forms.Label();
-            this.cboDocument = new System.Windows.Forms.ComboBox();
-            this.lblDocInfo = new System.Windows.Forms.Label();
-            this.lblCopiesLabel = new System.Windows.Forms.Label();
-            this.nudCopies = new System.Windows.Forms.NumericUpDown();
-            this.lblCopiesHint = new System.Windows.Forms.Label();
+            this.lblDocHint = new System.Windows.Forms.Label();
+            this.dgvDocuments = new System.Windows.Forms.DataGridView();
+            this.colPick = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colDocName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCopies = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblPurposeLabel = new System.Windows.Forms.Label();
             this.txtPurpose = new System.Windows.Forms.TextBox();
             this.lblDeliveryLabel = new System.Windows.Forms.Label();
@@ -38,7 +40,7 @@ namespace STIERegistrar.Forms
             this.lblSumStudent = new System.Windows.Forms.Label();
             this.pnlSumLine1 = new System.Windows.Forms.Panel();
             this.lblSumDocTitle = new System.Windows.Forms.Label();
-            this.lblSumDoc = new System.Windows.Forms.Label();
+            this.lblSumItems = new System.Windows.Forms.Label();
             this.lblSumFeeTitle = new System.Windows.Forms.Label();
             this.lblSumFee = new System.Windows.Forms.Label();
             this.lblSumCopiesTitle = new System.Windows.Forms.Label();
@@ -51,7 +53,7 @@ namespace STIERegistrar.Forms
             this.lblSumEst = new System.Windows.Forms.Label();
             this.lblSumNote = new System.Windows.Forms.Label();
             this.pnlForm.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudCopies)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDocuments)).BeginInit();
             this.pnlSummary.SuspendLayout();
             this.SuspendLayout();
             //
@@ -71,7 +73,7 @@ namespace STIERegistrar.Forms
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(20, 40, 75);
             this.lblTitle.Location = new System.Drawing.Point(28, 42);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Text = "Request a document";
+            this.lblTitle.Text = "Request documents";
             //
             // lblSub
             //
@@ -80,7 +82,7 @@ namespace STIERegistrar.Forms
             this.lblSub.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
             this.lblSub.Location = new System.Drawing.Point(32, 92);
             this.lblSub.Name = "lblSub";
-            this.lblSub.Text = "Choose a document, tell us why you need it, and we will give you a tracking number.";
+            this.lblSub.Text = "Choose one or more documents, tell us why you need them, and we will give you a tracking number.";
             //
             // pnlForm
             //
@@ -94,15 +96,12 @@ namespace STIERegistrar.Forms
             this.pnlForm.Controls.Add(this.lblDeliveryLabel);
             this.pnlForm.Controls.Add(this.txtPurpose);
             this.pnlForm.Controls.Add(this.lblPurposeLabel);
-            this.pnlForm.Controls.Add(this.lblCopiesHint);
-            this.pnlForm.Controls.Add(this.nudCopies);
-            this.pnlForm.Controls.Add(this.lblCopiesLabel);
-            this.pnlForm.Controls.Add(this.lblDocInfo);
-            this.pnlForm.Controls.Add(this.cboDocument);
+            this.pnlForm.Controls.Add(this.dgvDocuments);
+            this.pnlForm.Controls.Add(this.lblDocHint);
             this.pnlForm.Controls.Add(this.lblDocLabel);
             this.pnlForm.Location = new System.Drawing.Point(30, 130);
             this.pnlForm.Name = "pnlForm";
-            this.pnlForm.Size = new System.Drawing.Size(600, 480);
+            this.pnlForm.Size = new System.Drawing.Size(600, 548);
             //
             // lblDocLabel
             //
@@ -111,83 +110,86 @@ namespace STIERegistrar.Forms
             this.lblDocLabel.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
             this.lblDocLabel.Location = new System.Drawing.Point(20, 20);
             this.lblDocLabel.Name = "lblDocLabel";
-            this.lblDocLabel.Text = "DOCUMENT";
+            this.lblDocLabel.Text = "DOCUMENTS";
             //
-            // cboDocument
+            // lblDocHint
             //
-            this.cboDocument.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboDocument.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.cboDocument.FormattingEnabled = true;
-            this.cboDocument.Location = new System.Drawing.Point(20, 40);
-            this.cboDocument.Name = "cboDocument";
-            this.cboDocument.Size = new System.Drawing.Size(560, 31);
-            this.cboDocument.TabIndex = 0;
-            this.cboDocument.SelectedIndexChanged += new System.EventHandler(this.OptionsChanged);
+            this.lblDocHint.AutoSize = true;
+            this.lblDocHint.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblDocHint.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
+            this.lblDocHint.Location = new System.Drawing.Point(100, 19);
+            this.lblDocHint.Name = "lblDocHint";
+            this.lblDocHint.Text = "Tick every document you need, then set the copies for each (up to 10).";
             //
-            // lblDocInfo
+            // dgvDocuments
             //
-            this.lblDocInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblDocInfo.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblDocInfo.Location = new System.Drawing.Point(22, 78);
-            this.lblDocInfo.Name = "lblDocInfo";
-            this.lblDocInfo.Size = new System.Drawing.Size(556, 34);
-            this.lblDocInfo.Text = "";
+            this.dgvDocuments.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.dgvDocuments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvDocuments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+                this.colPick, this.colDocName, this.colFee, this.colCopies, this.colSubtotal });
+            this.dgvDocuments.Location = new System.Drawing.Point(20, 44);
+            this.dgvDocuments.Name = "dgvDocuments";
+            this.dgvDocuments.Size = new System.Drawing.Size(560, 228);
+            this.dgvDocuments.TabIndex = 0;
+            this.dgvDocuments.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocuments_CellClick);
+            this.dgvDocuments.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocuments_CellValueChanged);
+            this.dgvDocuments.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDocuments_CurrentCellDirtyStateChanged);
             //
-            // lblCopiesLabel
+            // colPick
             //
-            this.lblCopiesLabel.AutoSize = true;
-            this.lblCopiesLabel.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblCopiesLabel.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblCopiesLabel.Location = new System.Drawing.Point(20, 126);
-            this.lblCopiesLabel.Name = "lblCopiesLabel";
-            this.lblCopiesLabel.Text = "COPIES";
+            this.colPick.FillWeight = 9F;
+            this.colPick.HeaderText = "";
+            this.colPick.Name = "colPick";
             //
-            // nudCopies
+            // colDocName
             //
-            this.nudCopies.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.nudCopies.Location = new System.Drawing.Point(20, 146);
-            this.nudCopies.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
-            this.nudCopies.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            this.nudCopies.Name = "nudCopies";
-            this.nudCopies.Size = new System.Drawing.Size(110, 27);
-            this.nudCopies.TabIndex = 1;
-            this.nudCopies.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            this.nudCopies.ValueChanged += new System.EventHandler(this.OptionsChanged);
+            this.colDocName.FillWeight = 46F;
+            this.colDocName.HeaderText = "DOCUMENT";
+            this.colDocName.Name = "colDocName";
             //
-            // lblCopiesHint
+            // colFee
             //
-            this.lblCopiesHint.AutoSize = true;
-            this.lblCopiesHint.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblCopiesHint.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblCopiesHint.Location = new System.Drawing.Point(142, 151);
-            this.lblCopiesHint.Name = "lblCopiesHint";
-            this.lblCopiesHint.Text = "Up to 10 copies per request.";
+            this.colFee.FillWeight = 17F;
+            this.colFee.HeaderText = "FEE";
+            this.colFee.Name = "colFee";
+            //
+            // colCopies
+            //
+            this.colCopies.FillWeight = 13F;
+            this.colCopies.HeaderText = "COPIES";
+            this.colCopies.Name = "colCopies";
+            //
+            // colSubtotal
+            //
+            this.colSubtotal.FillWeight = 20F;
+            this.colSubtotal.HeaderText = "SUBTOTAL";
+            this.colSubtotal.Name = "colSubtotal";
             //
             // lblPurposeLabel
             //
             this.lblPurposeLabel.AutoSize = true;
             this.lblPurposeLabel.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
             this.lblPurposeLabel.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblPurposeLabel.Location = new System.Drawing.Point(20, 198);
+            this.lblPurposeLabel.Location = new System.Drawing.Point(20, 290);
             this.lblPurposeLabel.Name = "lblPurposeLabel";
             this.lblPurposeLabel.Text = "PURPOSE";
             //
             // txtPurpose
             //
             this.txtPurpose.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtPurpose.Location = new System.Drawing.Point(20, 218);
+            this.txtPurpose.Location = new System.Drawing.Point(20, 310);
             this.txtPurpose.MaxLength = 120;
             this.txtPurpose.Name = "txtPurpose";
             this.txtPurpose.PlaceholderText = "e.g. Scholarship application, job requirement";
             this.txtPurpose.Size = new System.Drawing.Size(560, 27);
-            this.txtPurpose.TabIndex = 2;
+            this.txtPurpose.TabIndex = 1;
             //
             // lblDeliveryLabel
             //
             this.lblDeliveryLabel.AutoSize = true;
             this.lblDeliveryLabel.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
             this.lblDeliveryLabel.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblDeliveryLabel.Location = new System.Drawing.Point(20, 270);
+            this.lblDeliveryLabel.Location = new System.Drawing.Point(20, 352);
             this.lblDeliveryLabel.Name = "lblDeliveryLabel";
             this.lblDeliveryLabel.Text = "DELIVERY";
             //
@@ -195,11 +197,11 @@ namespace STIERegistrar.Forms
             //
             this.txtDelivery.BackColor = System.Drawing.Color.FromArgb(242, 245, 250);
             this.txtDelivery.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtDelivery.Location = new System.Drawing.Point(20, 290);
+            this.txtDelivery.Location = new System.Drawing.Point(20, 372);
             this.txtDelivery.Name = "txtDelivery";
             this.txtDelivery.ReadOnly = true;
             this.txtDelivery.Size = new System.Drawing.Size(560, 27);
-            this.txtDelivery.TabIndex = 3;
+            this.txtDelivery.TabIndex = 2;
             this.txtDelivery.TabStop = false;
             this.txtDelivery.Text = "Pick-up at Registrar's Office";
             //
@@ -209,9 +211,9 @@ namespace STIERegistrar.Forms
             this.chkRush.Cursor = System.Windows.Forms.Cursors.Hand;
             this.chkRush.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.chkRush.ForeColor = System.Drawing.Color.FromArgb(20, 40, 75);
-            this.chkRush.Location = new System.Drawing.Point(20, 340);
+            this.chkRush.Location = new System.Drawing.Point(20, 416);
             this.chkRush.Name = "chkRush";
-            this.chkRush.TabIndex = 4;
+            this.chkRush.TabIndex = 3;
             this.chkRush.Text = "Rush processing";
             this.chkRush.UseVisualStyleBackColor = true;
             this.chkRush.CheckedChanged += new System.EventHandler(this.OptionsChanged);
@@ -220,7 +222,7 @@ namespace STIERegistrar.Forms
             //
             this.lblRushHint.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblRushHint.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
-            this.lblRushHint.Location = new System.Drawing.Point(40, 366);
+            this.lblRushHint.Location = new System.Drawing.Point(40, 442);
             this.lblRushHint.Name = "lblRushHint";
             this.lblRushHint.Size = new System.Drawing.Size(540, 20);
             this.lblRushHint.Text = "";
@@ -228,25 +230,25 @@ namespace STIERegistrar.Forms
             // pnlFormLine
             //
             this.pnlFormLine.BackColor = System.Drawing.Color.FromArgb(221, 227, 238);
-            this.pnlFormLine.Location = new System.Drawing.Point(20, 404);
+            this.pnlFormLine.Location = new System.Drawing.Point(20, 474);
             this.pnlFormLine.Name = "pnlFormLine";
             this.pnlFormLine.Size = new System.Drawing.Size(560, 1);
             //
             // btnSubmit
             //
-            this.btnSubmit.Location = new System.Drawing.Point(20, 420);
+            this.btnSubmit.Location = new System.Drawing.Point(20, 488);
             this.btnSubmit.Name = "btnSubmit";
             this.btnSubmit.Size = new System.Drawing.Size(170, 42);
-            this.btnSubmit.TabIndex = 5;
+            this.btnSubmit.TabIndex = 4;
             this.btnSubmit.Text = "Submit request";
             this.btnSubmit.Click += new System.EventHandler(this.btnSubmit_Click);
             //
             // btnCancel
             //
-            this.btnCancel.Location = new System.Drawing.Point(200, 420);
+            this.btnCancel.Location = new System.Drawing.Point(200, 488);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(110, 42);
-            this.btnCancel.TabIndex = 6;
+            this.btnCancel.TabIndex = 5;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             //
@@ -264,14 +266,14 @@ namespace STIERegistrar.Forms
             this.pnlSummary.Controls.Add(this.lblSumCopiesTitle);
             this.pnlSummary.Controls.Add(this.lblSumFee);
             this.pnlSummary.Controls.Add(this.lblSumFeeTitle);
-            this.pnlSummary.Controls.Add(this.lblSumDoc);
+            this.pnlSummary.Controls.Add(this.lblSumItems);
             this.pnlSummary.Controls.Add(this.lblSumDocTitle);
             this.pnlSummary.Controls.Add(this.pnlSumLine1);
             this.pnlSummary.Controls.Add(this.lblSumStudent);
             this.pnlSummary.Controls.Add(this.lblSumTitle);
             this.pnlSummary.Location = new System.Drawing.Point(650, 130);
             this.pnlSummary.Name = "pnlSummary";
-            this.pnlSummary.Size = new System.Drawing.Size(290, 480);
+            this.pnlSummary.Size = new System.Drawing.Size(290, 548);
             //
             // lblSumTitle
             //
@@ -305,31 +307,31 @@ namespace STIERegistrar.Forms
             this.lblSumDocTitle.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
             this.lblSumDocTitle.Location = new System.Drawing.Point(22, 106);
             this.lblSumDocTitle.Name = "lblSumDocTitle";
-            this.lblSumDocTitle.Text = "Document";
+            this.lblSumDocTitle.Text = "Documents";
             //
-            // lblSumDoc
+            // lblSumItems
             //
-            this.lblSumDoc.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblSumDoc.ForeColor = System.Drawing.Color.White;
-            this.lblSumDoc.Location = new System.Drawing.Point(22, 126);
-            this.lblSumDoc.Name = "lblSumDoc";
-            this.lblSumDoc.Size = new System.Drawing.Size(246, 40);
-            this.lblSumDoc.Text = "-";
+            this.lblSumItems.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSumItems.ForeColor = System.Drawing.Color.White;
+            this.lblSumItems.Location = new System.Drawing.Point(22, 126);
+            this.lblSumItems.Name = "lblSumItems";
+            this.lblSumItems.Size = new System.Drawing.Size(246, 112);
+            this.lblSumItems.Text = "";
             //
             // lblSumFeeTitle
             //
             this.lblSumFeeTitle.AutoSize = true;
             this.lblSumFeeTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSumFeeTitle.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
-            this.lblSumFeeTitle.Location = new System.Drawing.Point(22, 176);
+            this.lblSumFeeTitle.Location = new System.Drawing.Point(22, 248);
             this.lblSumFeeTitle.Name = "lblSumFeeTitle";
-            this.lblSumFeeTitle.Text = "Fee per copy";
+            this.lblSumFeeTitle.Text = "Documents subtotal";
             //
             // lblSumFee
             //
             this.lblSumFee.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblSumFee.ForeColor = System.Drawing.Color.White;
-            this.lblSumFee.Location = new System.Drawing.Point(140, 174);
+            this.lblSumFee.Location = new System.Drawing.Point(140, 246);
             this.lblSumFee.Name = "lblSumFee";
             this.lblSumFee.Size = new System.Drawing.Size(128, 20);
             this.lblSumFee.Text = "₱0.00";
@@ -340,18 +342,18 @@ namespace STIERegistrar.Forms
             this.lblSumCopiesTitle.AutoSize = true;
             this.lblSumCopiesTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSumCopiesTitle.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
-            this.lblSumCopiesTitle.Location = new System.Drawing.Point(22, 202);
+            this.lblSumCopiesTitle.Location = new System.Drawing.Point(22, 274);
             this.lblSumCopiesTitle.Name = "lblSumCopiesTitle";
-            this.lblSumCopiesTitle.Text = "Copies";
+            this.lblSumCopiesTitle.Text = "Total copies";
             //
             // lblSumCopies
             //
             this.lblSumCopies.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblSumCopies.ForeColor = System.Drawing.Color.White;
-            this.lblSumCopies.Location = new System.Drawing.Point(140, 200);
+            this.lblSumCopies.Location = new System.Drawing.Point(140, 272);
             this.lblSumCopies.Name = "lblSumCopies";
             this.lblSumCopies.Size = new System.Drawing.Size(128, 20);
-            this.lblSumCopies.Text = "1";
+            this.lblSumCopies.Text = "0";
             this.lblSumCopies.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             //
             // lblSumRushTitle
@@ -359,7 +361,7 @@ namespace STIERegistrar.Forms
             this.lblSumRushTitle.AutoSize = true;
             this.lblSumRushTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSumRushTitle.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
-            this.lblSumRushTitle.Location = new System.Drawing.Point(22, 228);
+            this.lblSumRushTitle.Location = new System.Drawing.Point(22, 300);
             this.lblSumRushTitle.Name = "lblSumRushTitle";
             this.lblSumRushTitle.Text = "Rush fee";
             //
@@ -367,7 +369,7 @@ namespace STIERegistrar.Forms
             //
             this.lblSumRush.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblSumRush.ForeColor = System.Drawing.Color.White;
-            this.lblSumRush.Location = new System.Drawing.Point(140, 226);
+            this.lblSumRush.Location = new System.Drawing.Point(140, 298);
             this.lblSumRush.Name = "lblSumRush";
             this.lblSumRush.Size = new System.Drawing.Size(128, 20);
             this.lblSumRush.Text = "₱0.00";
@@ -376,7 +378,7 @@ namespace STIERegistrar.Forms
             // pnlSumLine2
             //
             this.pnlSumLine2.BackColor = System.Drawing.Color.FromArgb(34, 73, 140);
-            this.pnlSumLine2.Location = new System.Drawing.Point(22, 260);
+            this.pnlSumLine2.Location = new System.Drawing.Point(22, 332);
             this.pnlSumLine2.Name = "pnlSumLine2";
             this.pnlSumLine2.Size = new System.Drawing.Size(246, 1);
             //
@@ -385,7 +387,7 @@ namespace STIERegistrar.Forms
             this.lblSumTotalTitle.AutoSize = true;
             this.lblSumTotalTitle.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
             this.lblSumTotalTitle.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
-            this.lblSumTotalTitle.Location = new System.Drawing.Point(22, 274);
+            this.lblSumTotalTitle.Location = new System.Drawing.Point(22, 346);
             this.lblSumTotalTitle.Name = "lblSumTotalTitle";
             this.lblSumTotalTitle.Text = "TOTAL";
             //
@@ -393,7 +395,7 @@ namespace STIERegistrar.Forms
             //
             this.lblSumTotal.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblSumTotal.ForeColor = System.Drawing.Color.FromArgb(255, 213, 74);
-            this.lblSumTotal.Location = new System.Drawing.Point(20, 290);
+            this.lblSumTotal.Location = new System.Drawing.Point(20, 362);
             this.lblSumTotal.Name = "lblSumTotal";
             this.lblSumTotal.Size = new System.Drawing.Size(250, 44);
             this.lblSumTotal.Text = "₱0.00";
@@ -402,7 +404,7 @@ namespace STIERegistrar.Forms
             //
             this.lblSumEst.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSumEst.ForeColor = System.Drawing.Color.White;
-            this.lblSumEst.Location = new System.Drawing.Point(22, 348);
+            this.lblSumEst.Location = new System.Drawing.Point(22, 420);
             this.lblSumEst.Name = "lblSumEst";
             this.lblSumEst.Size = new System.Drawing.Size(246, 20);
             this.lblSumEst.Text = "";
@@ -411,7 +413,7 @@ namespace STIERegistrar.Forms
             //
             this.lblSumNote.Font = new System.Drawing.Font("Segoe UI", 8F);
             this.lblSumNote.ForeColor = System.Drawing.Color.FromArgb(200, 210, 230);
-            this.lblSumNote.Location = new System.Drawing.Point(22, 384);
+            this.lblSumNote.Location = new System.Drawing.Point(22, 456);
             this.lblSumNote.Name = "lblSumNote";
             this.lblSumNote.Size = new System.Drawing.Size(246, 56);
             this.lblSumNote.Text = "Your request starts as Pending. You can follow every step under Track a request.";
@@ -428,11 +430,11 @@ namespace STIERegistrar.Forms
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblPortalTag);
             this.Name = "NewRequestControl";
-            this.Size = new System.Drawing.Size(970, 692);
+            this.Size = new System.Drawing.Size(970, 704);
             this.Load += new System.EventHandler(this.NewRequestControl_Load);
             this.pnlForm.ResumeLayout(false);
             this.pnlForm.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudCopies)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDocuments)).EndInit();
             this.pnlSummary.ResumeLayout(false);
             this.pnlSummary.PerformLayout();
             this.ResumeLayout(false);
@@ -446,11 +448,13 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblSub;
         private System.Windows.Forms.Panel pnlForm;
         private System.Windows.Forms.Label lblDocLabel;
-        private System.Windows.Forms.ComboBox cboDocument;
-        private System.Windows.Forms.Label lblDocInfo;
-        private System.Windows.Forms.Label lblCopiesLabel;
-        private System.Windows.Forms.NumericUpDown nudCopies;
-        private System.Windows.Forms.Label lblCopiesHint;
+        private System.Windows.Forms.Label lblDocHint;
+        private System.Windows.Forms.DataGridView dgvDocuments;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn colPick;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDocName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCopies;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSubtotal;
         private System.Windows.Forms.Label lblPurposeLabel;
         private System.Windows.Forms.TextBox txtPurpose;
         private System.Windows.Forms.Label lblDeliveryLabel;
@@ -465,7 +469,7 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblSumStudent;
         private System.Windows.Forms.Panel pnlSumLine1;
         private System.Windows.Forms.Label lblSumDocTitle;
-        private System.Windows.Forms.Label lblSumDoc;
+        private System.Windows.Forms.Label lblSumItems;
         private System.Windows.Forms.Label lblSumFeeTitle;
         private System.Windows.Forms.Label lblSumFee;
         private System.Windows.Forms.Label lblSumCopiesTitle;

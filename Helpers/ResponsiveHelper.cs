@@ -1,3 +1,6 @@
+using STIERegistrar.Forms;
+using System.Drawing.Imaging;
+
 namespace STIERegistrar.Helpers
 {
 
@@ -103,7 +106,7 @@ namespace STIERegistrar.Helpers
         private static bool IsStretchType(Control c)
         {
             return c is Panel || c is DataGridView || c is TextBox
-                || c is ComboBox || c is ProgressBar || c is Button;
+                || c is ComboBox || c is ProgressBar || c is ColorBar || c is Button;
         }
 
         private static bool IsData(Control c)

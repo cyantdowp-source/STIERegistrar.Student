@@ -1,6 +1,7 @@
 using STIERegistrar.Helpers;
 using STIERegistrar.Models;
 using STIERegistrar.Services;
+using System.Drawing.Imaging;
 
 namespace STIERegistrar.Forms
 {
@@ -24,7 +25,7 @@ namespace STIERegistrar.Forms
 
         // Same order as RequestStatus.All
         private Label[] _statusCounts;
-        private ProgressBar[] _statusBars;
+        private ColorBar[] _statusBars;
 
         public ReportsControl()
         {
@@ -40,6 +41,13 @@ namespace STIERegistrar.Forms
                                     lblReadyCount, lblReleasedCount, lblRejectedCount };
             _statusBars = new[] { barPending, barApproved, barProcessing,
                                   barReady, barReleased, barRejected };
+
+            Color[] colors =
+            {
+                UiHelper.Yellow, UiHelper.Blue, Color.FromArgb(90, 140, 235),
+                Color.FromArgb(46, 160, 100), UiHelper.Navy, Color.Firebrick
+            };
+            for (int i = 0; i < _statusBars.Length; i++) _statusBars[i].BarColor = colors[i];
 
             dtpFrom.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
             dtpTo.Value = DateTime.Today;

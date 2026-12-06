@@ -18,7 +18,8 @@ namespace STIERegistrar.Services
                 TotalFeesCollected = list.Where(r => FeesCollected(r.Status)).Sum(r => r.TotalAmount)
             };
 
-            var top = list.GroupBy(r => r.DocumentName)
+            var top = ItemNames(list)
+                .GroupBy(n => n)
                 .Select(g => new { Name = g.Key, Count = g.Count() })
                 .OrderByDescending(x => x.Count)
                 .ThenBy(x => x.Name)
@@ -36,7 +37,8 @@ namespace STIERegistrar.Services
         {
             List<Request> list = await LoadAsync(filter);
 
-            return list.GroupBy(r => r.DocumentName)
+            return ItemNames(list)
+                .GroupBy(n => n)
                 .Select(g => new DocumentCount { DocumentName = g.Key, Count = g.Count() })
                 .OrderByDescending(x => x.Count)
                 .ThenBy(x => x.DocumentName)
@@ -57,6 +59,11 @@ namespace STIERegistrar.Services
             return await _db.Requests
                 .Find(RequestService.ToMongoFilter(filter ?? new RequestFilter()))
                 .ToListAsync();
+        }
+
+        private static IEnumerable<string> ItemNames(List<Request> list)
+        {
+            return list.SelectMany(r => r.EffectiveItems.Select(i => i.DocumentName));
         }
 
         private static bool FeesCollected(string status)

@@ -152,7 +152,7 @@ namespace STIERegistrar.Forms
             lblDetTracking.Text = r.TrackingNumber;
             lblDetRush.Visible = r.IsRush;
             lblDetRush.Left = lblDetTracking.Right + 12;
-            lblDetDocument.Text = r.DocumentName;
+            lblDetDocument.Text = r.ItemsText;
             stepper.SetStatus(r.Status);
             lblDetCopies.Text = r.Copies.ToString();
             lblDetDate.Text = r.CreatedAt.ToLocalTime().ToString("dd MMM yyyy");

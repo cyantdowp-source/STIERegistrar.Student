@@ -51,7 +51,12 @@ namespace STIERegistrar.Services
                 parts.Add(b.Eq(r => r.StudentId, f.StudentId.Value));
 
             if (!string.IsNullOrWhiteSpace(f.DocumentName))
-                parts.Add(b.Eq(r => r.DocumentName, f.DocumentName));
+            {
+                string documentName = f.DocumentName;
+                parts.Add(b.Or(
+                    b.Eq(r => r.DocumentName, documentName),
+                    b.ElemMatch(r => r.Items, i => i.DocumentName == documentName)));
+            }
 
             if (!string.IsNullOrWhiteSpace(f.StudentOrTracking))
             {
@@ -84,23 +89,24 @@ namespace STIERegistrar.Services
                 Builders<Request>.Filter.Nin(r => r.Status, closed)));
         }
 
-        public async Task<Request> CreateAsync(Student student, Document document,
-                                               int copies, string purpose, bool isRush)
+        public async Task<Request> CreateAsync(Student student, List<(Document Document, int Copies)> lines,
+                                               string purpose, bool isRush)
         {
             if (student == null) throw new ArgumentException("No student record is linked to this account.");
 
-            return await InsertNewAsync(student, document, copies, purpose, isRush,
+            return await InsertNewAsync(student, lines, purpose, isRush,
                 student.FullName, "Student", "Request submitted");
         }
 
         public async Task<string> AddByRegistrarAsync(Student student, Document document,
-                                                  int copies, string purpose, bool isRush)
+                                                      int copies, string purpose, bool isRush)
         {
             if (student == null) return "Please choose a student.";
 
             try
             {
-                await InsertNewAsync(student, document, copies, purpose, isRush,
+                var lines = new List<(Document Document, int Copies)> { (document, copies) };
+                await InsertNewAsync(student, lines, purpose, isRush,
                     Session.UserName, Session.Role, "Added by the registrar");
                 return null;
             }
@@ -108,40 +114,6 @@ namespace STIERegistrar.Services
             {
                 return ex.Message;
             }
-        }
-
-        public async Task<string> UpdateDetailsAsync(Request existing, Document document,
-                                                     int copies, string purpose, bool isRush)
-        {
-            try
-            {
-                Validate(document, copies, purpose);
-            }
-            catch (ArgumentException ex)
-            {
-                return ex.Message;
-            }
-
-            Request latest = await GetByIdAsync(existing.Id);
-            if (latest == null) return "This request no longer exists.";
-            if (latest.Status == RequestStatus.Released) return "A released request cannot be edited.";
-
-            decimal rushFee = isRush ? document.RushFee : 0m;
-            decimal total = Request.ComputeTotal(document.BaseFee, copies, isRush, rushFee);
-
-            var update = Builders<Request>.Update
-                .Set(r => r.DocumentId, document.Id)
-                .Set(r => r.DocumentName, document.Name)
-                .Set(r => r.Copies, copies)
-                .Set(r => r.Purpose, purpose.Trim())
-                .Set(r => r.IsRush, isRush)
-                .Set(r => r.DocumentFee, document.BaseFee)
-                .Set(r => r.RushFee, rushFee)
-                .Set(r => r.TotalAmount, total)
-                .Set(r => r.UpdatedAt, DateTime.UtcNow);
-
-            await _db.Requests.UpdateOneAsync(r => r.Id == existing.Id, update);
-            return null;
         }
 
         public async Task<string> ChangeStatusAsync(Request request, string newStatus, string remarks)
@@ -219,21 +191,41 @@ namespace STIERegistrar.Services
                 p => p.RequestId == requestId && p.PaymentStatus == PaymentStates.Pending, update);
         }
 
-        private static void Validate(Document document, int copies, string purpose)
+        private static List<RequestItem> BuildItems(List<(Document Document, int Copies)> lines, string purpose)
         {
-            if (document == null) throw new ArgumentException("Please choose a document.");
-            if (copies < 1 || copies > MaxCopies)
-                throw new ArgumentException("Copies must be from 1 to " + MaxCopies + ".");
-            if (string.IsNullOrWhiteSpace(purpose)) throw new ArgumentException("Purpose is required.");
+            if (lines == null || lines.Count == 0)
+                throw new ArgumentException("Please choose at least one document.");
+            if (string.IsNullOrWhiteSpace(purpose))
+                throw new ArgumentException("Purpose is required.");
+
+            var items = new List<RequestItem>();
+            foreach (var line in lines)
+            {
+                if (line.Document == null) throw new ArgumentException("Please choose a document.");
+                if (line.Copies < 1 || line.Copies > MaxCopies)
+                    throw new ArgumentException("Copies must be from 1 to " + MaxCopies + ".");
+                if (items.Any(i => i.DocumentId == line.Document.Id))
+                    throw new ArgumentException("Each document can only be chosen once per request.");
+
+                items.Add(new RequestItem
+                {
+                    DocumentId = line.Document.Id,
+                    DocumentName = line.Document.Name,
+                    Copies = line.Copies,
+                    UnitFee = line.Document.BaseFee
+                });
+            }
+            return items;
         }
 
-        private async Task<Request> InsertNewAsync(Student student, Document document, int copies,
+        private async Task<Request> InsertNewAsync(Student student, List<(Document Document, int Copies)> lines,
                                                    string purpose, bool isRush,
                                                    string byName, string byRole, string remarks)
         {
-            Validate(document, copies, purpose);
+            List<RequestItem> items = BuildItems(lines, purpose);
 
-            decimal rushFee = isRush ? document.RushFee : 0m;
+            decimal subtotal = items.Sum(i => i.LineTotal);
+            decimal rushFee = isRush ? lines.Max(l => l.Document.RushFee) : 0m;
 
             for (int attempt = 0; attempt < 5; attempt++)
             {
@@ -242,14 +234,15 @@ namespace STIERegistrar.Services
                     TrackingNumber = await NextTrackingNumberAsync(),
                     StudentId = student.Id,
                     StudentName = student.FullName,
-                    DocumentId = document.Id,
-                    DocumentName = document.Name,
-                    Copies = copies,
+                    DocumentId = items[0].DocumentId,
+                    DocumentName = Request.BuildDocumentName(items),
+                    Items = items,
+                    Copies = items.Sum(i => i.Copies),
                     Purpose = purpose.Trim(),
                     IsRush = isRush,
-                    DocumentFee = document.BaseFee,
+                    DocumentFee = items[0].UnitFee,
                     RushFee = rushFee,
-                    TotalAmount = Request.ComputeTotal(document.BaseFee, copies, isRush, rushFee),
+                    TotalAmount = subtotal + rushFee,
                     Status = RequestStatus.Pending,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow

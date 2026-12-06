@@ -176,11 +176,6 @@ namespace STIERegistrar.Forms
                 using (var f = new RequestDetailForm(request.Id)) f.ShowDialog(this);
                 await LoadAsync();
             }
-            else if (column == "colEdit")
-            {
-                using (var f = new RequestEditForm(request)) f.ShowDialog(this);
-                await LoadAsync();
-            }
             else if (column == "colDelete")
             {
                 if (!UiHelper.Confirm("Delete request " + request.TrackingNumber + "?\nThis cannot be undone.")) return;
@@ -198,7 +193,7 @@ namespace STIERegistrar.Forms
 
         private async void btnAddRequest_Click(object sender, EventArgs e)
         {
-            using (var f = new RequestEditForm(null)) f.ShowDialog(this);
+            using (var f = new RequestEditForm()) f.ShowDialog(this);
             await LoadAsync();
         }
     }

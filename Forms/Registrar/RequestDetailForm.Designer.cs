@@ -19,7 +19,6 @@ namespace STIERegistrar.Forms
             this.lblRushBadge = new System.Windows.Forms.Label();
             this.lblStatusBadge = new System.Windows.Forms.Label();
             this.lblRequestedBy = new System.Windows.Forms.Label();
-            this.btnEdit = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.pnlFlow = new System.Windows.Forms.Panel();
             this.lblFlowTitle = new System.Windows.Forms.Label();
@@ -61,7 +60,7 @@ namespace STIERegistrar.Forms
             this.lblNextKey = new System.Windows.Forms.Label();
             this.cboNextStatus = new System.Windows.Forms.ComboBox();
             this.lblRemarksKey = new System.Windows.Forms.Label();
-            this.txtRemarks = new System.Windows.Forms.TextBox();
+            this.cboRejectReason = new System.Windows.Forms.ComboBox();
             this.btnUpdateStatus = new System.Windows.Forms.Button();
             this.lblPopupNote = new System.Windows.Forms.Label();
             this.btnReject = new System.Windows.Forms.Button();
@@ -121,15 +120,6 @@ namespace STIERegistrar.Forms
             this.lblRequestedBy.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
             this.lblRequestedBy.Location = new System.Drawing.Point(26, 82);
             this.lblRequestedBy.Name = "lblRequestedBy";
-            //
-            // btnEdit
-            //
-            this.btnEdit.Location = new System.Drawing.Point(710, 30);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(110, 36);
-            this.btnEdit.TabIndex = 0;
-            this.btnEdit.Text = "Edit request";
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             //
             // btnDelete
             //
@@ -333,7 +323,7 @@ namespace STIERegistrar.Forms
             this.lblDocFeeKey.Location = new System.Drawing.Point(18, 52);
             this.lblDocFeeKey.Name = "lblDocFeeKey";
             this.lblDocFeeKey.Size = new System.Drawing.Size(140, 20);
-            this.lblDocFeeKey.Text = "Document fee";
+            this.lblDocFeeKey.Text = "Document fees";
             //
             // lblDocFee
             //
@@ -463,7 +453,7 @@ namespace STIERegistrar.Forms
             this.pnlMove.Controls.Add(this.btnReject);
             this.pnlMove.Controls.Add(this.lblPopupNote);
             this.pnlMove.Controls.Add(this.btnUpdateStatus);
-            this.pnlMove.Controls.Add(this.txtRemarks);
+            this.pnlMove.Controls.Add(this.cboRejectReason);
             this.pnlMove.Controls.Add(this.lblRemarksKey);
             this.pnlMove.Controls.Add(this.cboNextStatus);
             this.pnlMove.Controls.Add(this.lblNextKey);
@@ -506,15 +496,17 @@ namespace STIERegistrar.Forms
             this.lblRemarksKey.ForeColor = System.Drawing.Color.FromArgb(107, 122, 153);
             this.lblRemarksKey.Location = new System.Drawing.Point(18, 102);
             this.lblRemarksKey.Name = "lblRemarksKey";
-            this.lblRemarksKey.Text = "Remarks (needed when rejecting)";
+            this.lblRemarksKey.Text = "Reason for rejecting (choose from the list)";
             //
-            // txtRemarks
+            // cboRejectReason
             //
-            this.txtRemarks.Location = new System.Drawing.Point(18, 122);
-            this.txtRemarks.MaxLength = 200;
-            this.txtRemarks.Name = "txtRemarks";
-            this.txtRemarks.Size = new System.Drawing.Size(302, 23);
-            this.txtRemarks.TabIndex = 4;
+            this.cboRejectReason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboRejectReason.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cboRejectReason.FormattingEnabled = true;
+            this.cboRejectReason.Location = new System.Drawing.Point(18, 122);
+            this.cboRejectReason.Name = "cboRejectReason";
+            this.cboRejectReason.Size = new System.Drawing.Size(302, 25);
+            this.cboRejectReason.TabIndex = 4;
             //
             // btnUpdateStatus
             //
@@ -556,7 +548,6 @@ namespace STIERegistrar.Forms
             this.Controls.Add(this.pnlDetails);
             this.Controls.Add(this.pnlFlow);
             this.Controls.Add(this.btnDelete);
-            this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.lblRequestedBy);
             this.Controls.Add(this.lblStatusBadge);
             this.Controls.Add(this.lblRushBadge);
@@ -591,7 +582,6 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblRushBadge;
         private System.Windows.Forms.Label lblStatusBadge;
         private System.Windows.Forms.Label lblRequestedBy;
-        private System.Windows.Forms.Button btnEdit;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Panel pnlFlow;
         private System.Windows.Forms.Label lblFlowTitle;
@@ -633,7 +623,7 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblNextKey;
         private System.Windows.Forms.ComboBox cboNextStatus;
         private System.Windows.Forms.Label lblRemarksKey;
-        private System.Windows.Forms.TextBox txtRemarks;
+        private System.Windows.Forms.ComboBox cboRejectReason;
         private System.Windows.Forms.Button btnUpdateStatus;
         private System.Windows.Forms.Label lblPopupNote;
         private System.Windows.Forms.Button btnReject;
