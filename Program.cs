@@ -33,7 +33,7 @@ namespace STIERegistrar
                     if (login.ShowDialog() != DialogResult.OK) break;  // window closed = exit
                 }
 
-                Form main = Session.IsRegistrar ? (Form)new RegistrarMainForm() : new StudentMainForm();
+                Form main = Session.IsStudent ? (Form)new StudentMainForm() : new RegistrarMainForm();
                 Application.Run(main);
                 // When the window closes without "Sign out", exit the app.
                 if (Session.IsLoggedIn) break;

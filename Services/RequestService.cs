@@ -119,7 +119,7 @@ namespace STIERegistrar.Services
         public async Task<string> ChangeStatusAsync(Request request, string newStatus, string remarks)
         {
             if (request == null) return "Request not found.";
-            if (!Session.IsRegistrar) return "Only the registrar can change the status of a request.";
+            if (!Session.IsRegistrarOrAdmin) return "Only the registrar can change the status of a request.";
 
             Request latest = await GetByIdAsync(request.Id);
             if (latest == null) return "This request no longer exists.";

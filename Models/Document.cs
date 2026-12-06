@@ -15,7 +15,8 @@ namespace STIERegistrar.Models
         public decimal BaseFee { get; set; }
 
         public decimal RushFee { get; set; } = 150m;
-        public bool IsActive { get; set; } = true;
+        [BsonElement("IsActive")]
+        public bool IsAvailable { get; set; } = true;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public override string ToString()
@@ -23,4 +24,4 @@ namespace STIERegistrar.Models
             return Name;
         }
     }
-} 
+}

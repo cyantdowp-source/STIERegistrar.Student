@@ -18,6 +18,7 @@ namespace STIERegistrar.Helpers
         public static bool IsStudent { get { return Role == "Student"; } }
         public static bool IsRegistrar { get { return Role == "Registrar"; } }
         public static bool IsAdmin { get { return Role == "Admin"; } }
+        public static bool IsRegistrarOrAdmin { get { return IsRegistrar || IsAdmin; } }
 
         public static void Login(User user)
         {

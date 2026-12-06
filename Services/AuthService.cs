@@ -6,7 +6,7 @@ namespace STIERegistrar.Services
 {
     public class AuthService
     {
-        private static readonly string[] AllowedRoles = { "Student", "Registrar" };
+        private static readonly string[] AllowedRoles = { "Student", "Registrar", "Admin" };
 
         private readonly MongoDbContext _db = MongoDbContext.Instance;
 

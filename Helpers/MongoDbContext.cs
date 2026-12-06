@@ -98,6 +98,7 @@ namespace STIERegistrar.Helpers
             await SeedAsync();
             await RelinkRequestDocumentsAsync();
             await SeedRegistrarAsync();
+            await SeedAdminAsync();
         }
 
         private async Task RelinkRequestDocumentsAsync()
@@ -109,6 +110,20 @@ namespace STIERegistrar.Helpers
                     r => r.DocumentName == d.Name && r.DocumentId != d.Id,
                     Builders<Request>.Update.Set(r => r.DocumentId, d.Id));
             }
+        }
+
+        private async Task SeedAdminAsync()
+        {
+            var filter = Builders<User>.Filter.Eq(u => u.Role, "Admin");
+            if (await Users.CountDocumentsAsync(filter) > 0) return;
+
+            await Users.InsertOneAsync(new User
+            {
+                FullName = "System Administrator",
+                Email = "admin@campus.edu",
+                Role = "Admin",
+                PasswordHash = PasswordHelper.Hash("admin123")
+            });
         }
 
         private async Task SeedRegistrarAsync()

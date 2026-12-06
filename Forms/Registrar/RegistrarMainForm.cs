@@ -15,11 +15,12 @@ namespace STIERegistrar.Forms
             lblUserName.Text = Session.UserName;
             lblUserRole.Text = Session.Role + " account";
 
-            btnAdministration.Visible = false;
-            lblWorkspaceTitle.Text = "Registrar workspace";
+            btnAdministration.Visible = Session.IsAdmin;
+            lblWorkspaceTitle.Text = Session.IsAdmin ? "System administration" : "Registrar workspace";
             Text = "STI E-Registrar - " + lblWorkspaceTitle.Text;
 
-            ShowDashboard();
+            if (Session.IsAdmin) ShowAdministration();
+            else ShowDashboard();
         }
 
         private void LoadPage(UserControl page, Button activeButton)
@@ -33,6 +34,16 @@ namespace STIERegistrar.Forms
         public void ShowDashboard() { LoadPage(new RegistrarDashboardControl(), btnDashboard); }
         public void ShowRequests() { LoadPage(new RequestsControl(), btnRequests); }
         public void ShowReports() { LoadPage(new ReportsControl(), btnReports); }
+
+        public void ShowAdministration()
+        {
+            if (!Session.IsAdmin)
+            {
+                UiHelper.ShowError("Only the admin can open this page.");
+                return;
+            }
+            LoadPage(new AdministrationControl(), btnAdministration);
+        }
 
         private void StyleSidebar()
         {
@@ -63,7 +74,7 @@ namespace STIERegistrar.Forms
         private void btnDashboard_Click(object sender, EventArgs e) { ShowDashboard(); }
         private void btnRequests_Click(object sender, EventArgs e) { ShowRequests(); }
         private void btnReports_Click(object sender, EventArgs e) { ShowReports(); }
-        private void btnAdministration_Click(object sender, EventArgs e) { UiHelper.ShowInfo("The Administration page is coming soon."); }
+        private void btnAdministration_Click(object sender, EventArgs e) { ShowAdministration(); }
 
         private void btnSignOut_Click(object sender, EventArgs e)
         {

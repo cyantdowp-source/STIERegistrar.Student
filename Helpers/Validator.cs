@@ -24,8 +24,8 @@ namespace STIERegistrar.Helpers
         {
             if (string.IsNullOrWhiteSpace(value))
                 return "Student number is required.";
-            if (!Regex.IsMatch(value.Trim(), @"^\d{4}-\d{5}$"))
-                return "Student number must look like 2024-01842.";
+            if (!Regex.IsMatch(value.Trim(), @"^(\d{11}|\d{4}-\d{5})$"))
+                return "Student number must be 11 digits (example: 02000394483) or look like 2024-01842.";
             return null;
         }
 
