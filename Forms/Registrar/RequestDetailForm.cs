@@ -28,11 +28,15 @@ namespace STIERegistrar.Forms
             "Incomplete or unclear request details",
             "Payment not received or not valid",
             "Required documents were not submitted",
-            "Unsettled account or clearance with the school",
+            "Unsettled account or clearance",
             "Requested document is not available",
             "Duplicate of an existing request",
-            "Request does not match the student's records"
+            "Does not match student records"
         };
+
+        private const string OtherReason = "Other reason";
+        private const int OtherShift = 34;
+        private bool _otherShown;
 
         public RequestDetailForm(ObjectId requestId)
         {
@@ -51,6 +55,7 @@ namespace STIERegistrar.Forms
 
             cboRejectReason.Items.Add(ReasonPrompt);
             cboRejectReason.Items.AddRange(RejectReasons);
+            cboRejectReason.Items.Add(OtherReason);
             cboRejectReason.SelectedIndex = 0;
         }
 
@@ -161,6 +166,7 @@ namespace STIERegistrar.Forms
             btnUpdateStatus.Enabled = !closed;
             btnReject.Enabled = !closed;
             cboRejectReason.Enabled = !closed;
+            txtOtherReason.Enabled = !closed;
         }
 
         // ---------- Move forward ----------
@@ -178,6 +184,22 @@ namespace STIERegistrar.Forms
             await ChangeStatusAsync(newStatus, string.Empty);
         }
 
+        private void cboRejectReason_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool other = cboRejectReason.SelectedItem != null
+                         && cboRejectReason.SelectedItem.ToString() == OtherReason;
+
+            if (other == _otherShown) return;
+            _otherShown = other;
+
+            int shift = other ? OtherShift : -OtherShift;
+            btnUpdateStatus.Top += shift;
+            lblPopupNote.Top += shift;
+            btnReject.Top += shift;
+            txtOtherReason.Visible = other;
+            if (other) txtOtherReason.Focus();
+        }
+
         private async void btnReject_Click(object sender, EventArgs e)
         {
             if (cboRejectReason.SelectedIndex <= 0)
@@ -189,6 +211,18 @@ namespace STIERegistrar.Forms
             }
 
             string reason = cboRejectReason.SelectedItem.ToString();
+            if (reason == OtherReason)
+            {
+                string typed = txtOtherReason.Text.Trim();
+                if (typed.Length == 0)
+                {
+                    UiHelper.ShowError("Please type the reason for rejecting.");
+                    txtOtherReason.Focus();
+                    return;
+                }
+                reason = "Other: " + typed;
+            }
+
             if (!UiHelper.Confirm("Reject this request?\n\nReason: " + reason)) return;
 
             await ChangeStatusAsync(RequestStatus.Rejected, reason);
@@ -206,6 +240,7 @@ namespace STIERegistrar.Forms
                 }
 
                 cboRejectReason.SelectedIndex = 0;
+                txtOtherReason.Clear();
                 await LoadAsync();
 
                 if (newStatus == RequestStatus.ReadyForPickup)

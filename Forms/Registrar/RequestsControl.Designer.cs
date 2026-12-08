@@ -17,7 +17,6 @@ namespace STIERegistrar.Forms
             this.lblTag = new System.Windows.Forms.Label();
             this.lblHeading = new System.Windows.Forms.Label();
             this.lblSub = new System.Windows.Forms.Label();
-            this.btnAddRequest = new System.Windows.Forms.Button();
             this.pnlCard1 = new System.Windows.Forms.Panel();
             this.lblPendingCount = new System.Windows.Forms.Label();
             this.lblPendingText = new System.Windows.Forms.Label();
@@ -92,16 +91,6 @@ namespace STIERegistrar.Forms
             this.lblSub.Location = new System.Drawing.Point(32, 82);
             this.lblSub.Name = "lblSub";
             this.lblSub.Text = "Review payments, prioritize rush requests, and keep students informed.";
-            //
-            // btnAddRequest
-            //
-            this.btnAddRequest.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnAddRequest.Location = new System.Drawing.Point(800, 36);
-            this.btnAddRequest.Name = "btnAddRequest";
-            this.btnAddRequest.Size = new System.Drawing.Size(140, 40);
-            this.btnAddRequest.TabIndex = 0;
-            this.btnAddRequest.Text = "+  Add request";
-            this.btnAddRequest.Click += new System.EventHandler(this.btnAddRequest_Click);
             //
             // pnlCard1
             //
@@ -464,7 +453,6 @@ namespace STIERegistrar.Forms
             this.Controls.Add(this.pnlCard3);
             this.Controls.Add(this.pnlCard2);
             this.Controls.Add(this.pnlCard1);
-            this.Controls.Add(this.btnAddRequest);
             this.Controls.Add(this.lblSub);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.lblTag);
@@ -493,7 +481,6 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.Label lblTag;
         private System.Windows.Forms.Label lblHeading;
         private System.Windows.Forms.Label lblSub;
-        private System.Windows.Forms.Button btnAddRequest;
         private System.Windows.Forms.Panel pnlCard1;
         private System.Windows.Forms.Label lblPendingCount;
         private System.Windows.Forms.Label lblPendingText;

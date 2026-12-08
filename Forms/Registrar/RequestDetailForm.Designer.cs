@@ -61,6 +61,7 @@ namespace STIERegistrar.Forms
             this.cboNextStatus = new System.Windows.Forms.ComboBox();
             this.lblRemarksKey = new System.Windows.Forms.Label();
             this.cboRejectReason = new System.Windows.Forms.ComboBox();
+            this.txtOtherReason = new System.Windows.Forms.TextBox();
             this.btnUpdateStatus = new System.Windows.Forms.Button();
             this.lblPopupNote = new System.Windows.Forms.Label();
             this.btnReject = new System.Windows.Forms.Button();
@@ -395,7 +396,7 @@ namespace STIERegistrar.Forms
             this.pnlHistory.Controls.Add(this.lblHistoryTitle);
             this.pnlHistory.Location = new System.Drawing.Point(24, 390);
             this.pnlHistory.Name = "pnlHistory";
-            this.pnlHistory.Size = new System.Drawing.Size(540, 270);
+            this.pnlHistory.Size = new System.Drawing.Size(540, 304);
             //
             // lblHistoryTitle
             //
@@ -453,6 +454,7 @@ namespace STIERegistrar.Forms
             this.pnlMove.Controls.Add(this.btnReject);
             this.pnlMove.Controls.Add(this.lblPopupNote);
             this.pnlMove.Controls.Add(this.btnUpdateStatus);
+            this.pnlMove.Controls.Add(this.txtOtherReason);
             this.pnlMove.Controls.Add(this.cboRejectReason);
             this.pnlMove.Controls.Add(this.lblRemarksKey);
             this.pnlMove.Controls.Add(this.cboNextStatus);
@@ -460,7 +462,7 @@ namespace STIERegistrar.Forms
             this.pnlMove.Controls.Add(this.lblMoveTitle);
             this.pnlMove.Location = new System.Drawing.Point(580, 390);
             this.pnlMove.Name = "pnlMove";
-            this.pnlMove.Size = new System.Drawing.Size(338, 270);
+            this.pnlMove.Size = new System.Drawing.Size(338, 304);
             //
             // lblMoveTitle
             //
@@ -505,8 +507,21 @@ namespace STIERegistrar.Forms
             this.cboRejectReason.FormattingEnabled = true;
             this.cboRejectReason.Location = new System.Drawing.Point(18, 122);
             this.cboRejectReason.Name = "cboRejectReason";
+            this.cboRejectReason.DropDownWidth = 330;
             this.cboRejectReason.Size = new System.Drawing.Size(302, 25);
             this.cboRejectReason.TabIndex = 4;
+            this.cboRejectReason.SelectedIndexChanged += new System.EventHandler(this.cboRejectReason_SelectedIndexChanged);
+            //
+            // txtOtherReason
+            //
+            this.txtOtherReason.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtOtherReason.Location = new System.Drawing.Point(18, 154);
+            this.txtOtherReason.MaxLength = 120;
+            this.txtOtherReason.Name = "txtOtherReason";
+            this.txtOtherReason.PlaceholderText = "Type the reason for rejecting";
+            this.txtOtherReason.Size = new System.Drawing.Size(302, 25);
+            this.txtOtherReason.TabIndex = 5;
+            this.txtOtherReason.Visible = false;
             //
             // btnUpdateStatus
             //
@@ -541,7 +556,7 @@ namespace STIERegistrar.Forms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(242, 245, 250);
-            this.ClientSize = new System.Drawing.Size(944, 684);
+            this.ClientSize = new System.Drawing.Size(944, 718);
             this.Controls.Add(this.pnlMove);
             this.Controls.Add(this.pnlHistory);
             this.Controls.Add(this.pnlPayment);
@@ -624,6 +639,7 @@ namespace STIERegistrar.Forms
         private System.Windows.Forms.ComboBox cboNextStatus;
         private System.Windows.Forms.Label lblRemarksKey;
         private System.Windows.Forms.ComboBox cboRejectReason;
+        private System.Windows.Forms.TextBox txtOtherReason;
         private System.Windows.Forms.Button btnUpdateStatus;
         private System.Windows.Forms.Label lblPopupNote;
         private System.Windows.Forms.Button btnReject;

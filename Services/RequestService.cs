@@ -98,24 +98,6 @@ namespace STIERegistrar.Services
                 student.FullName, "Student", "Request submitted");
         }
 
-        public async Task<string> AddByRegistrarAsync(Student student, Document document,
-                                                      int copies, string purpose, bool isRush)
-        {
-            if (student == null) return "Please choose a student.";
-
-            try
-            {
-                var lines = new List<(Document Document, int Copies)> { (document, copies) };
-                await InsertNewAsync(student, lines, purpose, isRush,
-                    Session.UserName, Session.Role, "Added by the registrar");
-                return null;
-            }
-            catch (ArgumentException ex)
-            {
-                return ex.Message;
-            }
-        }
-
         public async Task<string> ChangeStatusAsync(Request request, string newStatus, string remarks)
         {
             if (request == null) return "Request not found.";

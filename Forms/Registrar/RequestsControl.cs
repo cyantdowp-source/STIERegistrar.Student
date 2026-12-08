@@ -26,7 +26,6 @@ namespace STIERegistrar.Forms
             InitializeComponent();
             ResponsiveHelper.Apply(this);   // page resizes with the window
 
-            UiHelper.StyleButton(btnAddRequest, true);
             UiHelper.StyleButton(btnApplyFilters, true);
             UiHelper.StyleButton(btnPrevious, false);
             UiHelper.StyleButton(btnNext, false);
@@ -191,10 +190,5 @@ namespace STIERegistrar.Forms
             }
         }
 
-        private async void btnAddRequest_Click(object sender, EventArgs e)
-        {
-            using (var f = new RequestEditForm()) f.ShowDialog(this);
-            await LoadAsync();
-        }
     }
 }
